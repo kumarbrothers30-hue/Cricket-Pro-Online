@@ -39,7 +39,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.getElementById('bookEvent').value=b.dataset.book;document.getElementById('bookName').focus()});
 function renderBookings(){document.getElementById('bookings').textContent='Your submitted requests will appear here after the database connection is active.'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('submitBooking').onclick=()=>{let name=document.getElementById('bookName').value.trim(),phone=document.getElementById('bookPhone').value.trim(),event=document.getElementById('bookEvent').value;if(!name||!/^\d{10}$/.test(phone)){document.getElementById('bookMsg').textContent='Enter your name and a valid 10-digit mobile number.';return}let a=get('cpBookings',[]);a.push({name,phone,event,at:new Date().toISOString()});set('cpBookings',a);document.getElementById('bookMsg').textContent='Demo request saved on this device.';renderBookings()};
+document.getElementById('submitBooking').onclick=()=>{document.getElementById('bookMsg').textContent='Connecting to database…'};
 let balance=get('cpBalance',1000);function refreshWallet(){document.getElementById('balance').textContent=balance.toLocaleString('en-IN')}document.getElementById('claimCoins').onclick=()=>{balance+=100;set('cpBalance',balance);refreshWallet()};function refreshAdmin(){renderBookings();refreshWallet()}
 renderBookings();refreshWallet();
 </script>
