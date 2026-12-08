@@ -11,43 +11,49 @@ Green-themed sports community website. This repository is a static HTML site; no
 6. Deploy.
 
 ## Connected features
-- Cricket and football pages include live-score panels wired to a Supabase Edge Function proxy for Sportmonks; actual scores remain disabled until the private Sportmonks API token is configured.
-- Match and tournament interest requests saved to Supabase.
-- Team/player registration form saves event, team, captain, contact, city, player count and optional date to the registration table; access is restricted by RLS.
+- Cricket and football pages include live-score panels wired to a Supabase Edge Function proxy for Sportmonks. Provider tokens must be configured before real scores are available.
+- Match and tournament interest requests are saved to Supabase.
+- Team/player registration form saves event, team, captain, contact, city, player count and optional date to the registration table; public users can submit but cannot read private records.
 - Phone OTP sign-in flow using Supabase Auth.
 - Member profile upsert after successful OTP verification.
-- Admin dashboard entry is checked with the server-side `is_cricket_pro_admin()` function; authorized admins can view recent interest requests and registration records.
+- Admin dashboard access is checked server-side with `is_cricket_pro_admin()`; authorized admins can view recent interest requests and registration records and update their statuses.
 - Weekly, monthly, and all-time leaderboard views read quiz rankings from the Supabase RPC.
 - Virtual demo wallet is stored in Supabase with row-level security and a daily 100-coin claim limit; coins have no cash value.
+- Demo wallet and quiz submissions are authenticated-only; anonymous users cannot execute their RPCs.
 
 ## Private provider configuration (required before live tests)
 
 ### MSG91 SMS OTP
 1. In Supabase Dashboard, open **Edge Functions → Secrets** and add:
-   - `SEND_SMS_HOOK_SECRET` (the signing secret from the Supabase Send SMS Auth Hook)
+   - `SEND_SMS_HOOK_SECRET` (the signing secret generated/configured for the Supabase Send SMS Auth Hook)
    - `MSG91_AUTH_KEY` (from your MSG91 account)
    - `MSG91_TEMPLATE_ID` (the approved MSG91 OTP template ID)
 2. Open **Authentication → Hooks** and add/enable the **Send SMS** HTTP hook:
    - Endpoint URL: `https://awtlytovpgoczexpajrp.supabase.co/functions/v1/send-sms`
-   - Signing secret: use the same value stored as `SEND_SMS_HOOK_SECRET`.
-3. In **Authentication → Sign In / Providers → Phone**, enable phone sign-in and ensure OTP verification is required (do not enable automatic phone confirmation).
-4. Confirm the MSG91 template is approved and supports the OTP variable expected by your account.
+   - Signing secret: exactly the same value stored as `SEND_SMS_HOOK_SECRET`.
+3. In **Authentication → Sign In / Providers → Phone**, enable phone sign-in and keep OTP verification enabled.
+4. Confirm the MSG91 OTP template is approved and contains the `##OTP##` variable.
 5. Request an OTP from the website and verify it on a real mobile number.
 
-Never put any provider secret in frontend code, GitHub, screenshots, or chat.
+The deployed `send-sms` function validates the signed Supabase Auth Hook request before calling MSG91. Never put provider secrets in frontend code, GitHub, screenshots, or chat.
 
 ### Sportmonks live scores
 Add these under **Edge Functions → Secrets**:
 - `SPORTMONKS_CRICKET_TOKEN`
 - `SPORTMONKS_FOOTBALL_TOKEN`
 
-The same Sportmonks token may be used for both if the account subscription permits both APIs. Tokens remain server-side in the `sports-live` Edge Function.
+Sportmonks Cricket API v2 authenticates using the `api_token` query parameter; the deployed proxy now uses that documented method. Sportmonks Football API v3 accepts the raw token in the `Authorization` header; the proxy uses that method. The same Sportmonks token may be used for both sports only if your subscription grants access to both APIs.
 
-After setting secrets, open the Cricket and Football pages and press **Refresh** to verify the live-score responses.
-- Real tournament operations, payment processing for lawful non-wagering services, and additional production admin workflows.
-- The wallet is virtual/demo only. No real-money betting, deposits, or withdrawals are enabled.
-- Enable Supabase Auth leaked-password protection in the Auth security settings as a production hardening step.
-- End-to-end testing still requires the private provider credentials, a real SMS OTP, and a signed-in browser session. The final Vercel deployment is performed by the site owner.
+After setting secrets, open the Cricket and Football pages and press **Refresh** to verify live-score responses. Tokens remain server-side and are never sent to the browser.
+
+## Security and final testing
+- Supabase RLS is enabled on the core application tables. Anonymous users can submit pending registrations/interest requests but cannot read private records or change their status.
+- Admin-only status updates are protected by RLS and the server-side admin check.
+- Demo wallet and quiz RPCs reject anonymous execution; daily wallet claims and quiz attempts use UTC-day boundaries.
+- Supabase's leaked-password protection applies to password-based sign-in and is available on Pro plan and above. Cricket Pro currently uses phone OTP; this setting does not configure or enable SMS OTP.
+- End-to-end testing still requires private provider credentials, the Auth Hook configuration, a real SMS OTP, and a signed-in browser session.
+- No real-money betting, deposits, or withdrawals are enabled. Wallet coins are demo-only and have no cash value.
+- The final Vercel deployment is performed by the site owner.
 
 ## Static hosting
 The site entry point is `index.html`. Vercel can serve it directly as a static site; no `package.json`, framework build, or custom `vercel.json` is required for this layout.
