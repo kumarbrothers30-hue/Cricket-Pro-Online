@@ -230,13 +230,13 @@ byId("submitRegistration").addEventListener("click", async () => {
   const event_name = byId("regEvent").value.trim();
   const team_name = byId("regTeam").value.trim();
   const captain_name = byId("regCaptain").value.trim();
-  const mobile_number = byId("regPhone").value.replace(/\\D/g, "");
+  const mobile_number = byId("regPhone").value.replace(/\D/g, "");
   const city = byId("regCity").value.trim();
   const number_of_players = byId("regPlayers").value;
   const preferred_date = byId("regDate").value || null;
   const additional_details = byId("regDetails").value.trim();
   const msg = byId("regMsg");
-  if (!event_name || !team_name || !captain_name || !/^\\d{10}$/.test(mobile_number) || !city) {
+  if (!event_name || !team_name || !captain_name || !/^\d{10}$/.test(mobile_number) || !city) {
     msg.textContent = "कृपया Event, Team, नाम, सही 10 अंकों का मोबाइल और City भरें।";
     return;
   }
