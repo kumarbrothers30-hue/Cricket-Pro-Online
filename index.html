@@ -181,13 +181,14 @@ async function checkAdminAccess() {
 byId("admin").addEventListener("click", async (event) => {
   const button = event.target.closest("[data-status-save]");
   if (!button) return;
-  if (!(await checkAdminAccess())) return;
   const kind = button.dataset.statusSave;
   const table = kind === "interest" ? "cricket_pro_interest_requests" : "cricket_pro_registrations";
   const select = byId("admin").querySelector('[data-status-select="' + kind + '"][data-id="' + button.dataset.id + '"]');
   if (!select) return;
+  const desiredStatus = select.value;
+  if (!(await checkAdminAccess())) return;
   button.disabled = true;
-  const { error } = await supabase.from(table).update({ status: select.value }).eq("id", button.dataset.id);
+  const { error } = await supabase.from(table).update({ status: desiredStatus }).eq("id", button.dataset.id);
   button.disabled = false;
   if (error) {
     byId("adminStatus").textContent = "Status update नहीं हुआ: " + error.message;
