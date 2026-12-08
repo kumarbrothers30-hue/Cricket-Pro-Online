@@ -25,7 +25,7 @@
 <div class="card"><span class="tag">ODI · UPCOMING</span><div class="match"><div><div class="teams">🇿🇦 South Africa</div><div class="teams">🏴 England</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Tomorrow · 2:00 PM</span><span>Fixture sample</span></div></div>
 <div class="card"><span class="tag">TEST · UPCOMING</span><div class="match"><div><div class="teams">🇳🇿 New Zealand</div><div class="teams">🇵🇰 Pakistan</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Friday · 9:30 AM</span><span>Fixture sample</span></div></div></div></section>
 <section id="football" class="page hidden"><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Football Zone</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid"><div class="card"><span class="tag">DEMO SCORE</span><div class="match"><div><div class="teams">🇪🇸 Real Madrid</div><div class="teams">🏴 Man City</div></div><div class="score-sm">2 - 1</div></div><div class="rowline"><span>72′</span><span>Sample only</span></div></div><div class="card"><span class="tag">UPCOMING</span><div class="match"><div><div class="teams">🇩🇪 Bayern</div><div class="teams">🇫🇷 PSG</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Saturday · 8:00 PM</span><span>Fixture sample</span></div></div></div></section>
-<section id="tournaments" class="page hidden"><div class="section-head"><div><div class="eyebrow">Join the community</div><h2>Match & Tournament Booking</h2></div></div><div class="grid"><div class="card"><span class="feature-icon">🏆</span><h3>Local T20 Cup</h3><p class="muted">Community cricket tournament · Team registration interest.</p><button class="btn" data-book="Local T20 Cup">Register Interest</button></div><div class="card"><span class="feature-icon">🏏</span><h3>Weekend Friendly</h3><p class="muted">Friendly match booking · Player registration interest.</p><button class="btn" data-book="Weekend Friendly">Register Interest</button></div><div class="card"><h3>Booking request</h3><div class="field"><label>Your name</label><input id="bookName" placeholder="Enter name"></div><div class="field"><label>Mobile number</label><input id="bookPhone" placeholder="10-digit mobile" maxlength="10"></div><div class="field"><label>Event</label><select id="bookEvent"><option>Local T20 Cup</option><option>Weekend Friendly</option></select></div><button class="btn" id="submitBooking">Submit request</button><p class="muted" id="bookMsg">Demo request is saved only in this browser.</p></div></div><div id="bookingList" class="card" style="margin-top:15px"><h3>My booking requests</h3><div id="bookings" class="muted">No requests yet.</div></div></section>
+<section id="tournaments" class="page hidden"><div class="section-head"><div><div class="eyebrow">Join the community</div><h2>Match & Tournament Booking</h2></div></div><div class="grid"><div class="card"><span class="feature-icon">🏆</span><h3>Local T20 Cup</h3><p class="muted">Community cricket tournament · Team registration interest.</p><button class="btn" data-book="Local T20 Cup">Register Interest</button></div><div class="card"><span class="feature-icon">🏏</span><h3>Weekend Friendly</h3><p class="muted">Friendly match booking · Player registration interest.</p><button class="btn" data-book="Weekend Friendly">Register Interest</button></div><div class="card"><h3>Booking request</h3><div class="field"><label>Your name</label><input id="bookName" placeholder="Enter name"></div><div class="field"><label>Mobile number</label><input id="bookPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric"></div><div class="field"><label>City</label><input id="bookCity" placeholder="Your city" maxlength="100"></div><div class="field"><label>Details (optional)</label><input id="bookDetails" placeholder="Team / player details" maxlength="1000"></div><div class="field"><label>Event</label><select id="bookEvent"><option>Local T20 Cup</option><option>Weekend Friendly</option></select></div><button class="btn" id="submitBooking">Submit request</button><p class="muted" id="bookMsg">Booking interest is sent securely to Cricket Pro. Only the last 4 mobile digits are stored.</p></div></div><div id="bookingList" class="card" style="margin-top:15px"><h3>My booking requests</h3><div id="bookings" class="muted">No requests yet.</div></div></section>
 <section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">1,000</div><p class="muted">Virtual coins for testing the interface. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
 <section id="leaderboard" class="page hidden"><div class="section-head"><div><div class="eyebrow">Community activity</div><h2>Leaderboard</h2></div><span class="tag">WEEKLY DEMO</span></div><div class="card"><div class="rowline"><b>Rank · Player</b><b>Points</b></div><hr style="border-color:var(--line)"><div class="rowline"><span>🥇 1 · CricketFan</span><b>980</b></div><div class="rowline"><span>🥈 2 · MatchMaster</span><b>860</b></div><div class="rowline"><span>🥉 3 · ProPlayer</span><b>740</b></div><div class="rowline"><span>4 · NewChampion</span><b>620</b></div></div></section>
 <section id="admin" class="page hidden"><div class="section-head"><div><div class="eyebrow">Management</div><h2>Admin Dashboard</h2></div><span class="tag">PREVIEW</span></div><div class="notice">Admin preview only. Secure administrator authentication and server-side permissions must be configured before production use.</div><div class="grid"><div class="card"><div class="muted">Booking requests on this browser</div><div class="stat" id="adminBookings">0</div></div><div class="card"><div class="muted">Demo wallet balance</div><div class="stat" id="adminBalance">1,000</div></div><div class="card"><div class="muted">Platform status</div><div class="stat" style="font-size:20px">Preview</div></div></div></section>
@@ -79,20 +79,80 @@ async function verifyOtp() {
   byId("verifyOtpBtn").disabled = false;
   if (error) return status("OTP सत्यापित नहीं हुआ: " + error.message);
   const fullName = byId("memberName").value.trim();
-  if (fullName) {
-    const { error: profileError } = await supabase.auth.updateUser({ data: { full_name: fullName } });
-    if (profileError) status("लॉगिन सफल है, लेकिन नाम सेव नहीं हुआ: " + profileError.message);
+  if (fullName && data.user) {
+    const { error: profileError } = await supabase.from("cricket_pro_profiles").upsert({
+      user_id: data.user.id, display_name: fullName, phone: activePhone
+    });
+    if (profileError) status("लॉगिन सफल है, लेकिन प्रोफ़ाइल सेव नहीं हुई: " + profileError.message);
     else status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
   } else {
     status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
   }
+  await checkAdminAccess();
   byId("otpVerifyArea").classList.add("hidden");
 }
 byId("otpSendBtn").addEventListener("click", sendOtp);
 byId("resendOtpBtn").addEventListener("click", sendOtp);
 byId("verifyOtpBtn").addEventListener("click", verifyOtp);
+async function checkAdminAccess() {
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) return false;
+  const { data, error } = await supabase.rpc("is_cricket_pro_admin");
+  const adminLink = document.querySelector('[data-go="admin"]');
+  if (error || data !== true) {
+    if (adminLink) adminLink.classList.add("hidden");
+    return false;
+  }
+  if (adminLink) adminLink.classList.remove("hidden");
+  return true;
+}
+document.addEventListener("click", async (event) => {
+  const link = event.target.closest('[data-go="admin"]');
+  if (!link) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (await checkAdminAccess()) {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "admin"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "account"));
+    status("Admin Dashboard खोलने के लिए Admin OTP से लॉगिन जरूरी है।");
+  }
+}, true);
+byId("submitBooking").onclick = async () => {
+  const name = byId("bookName").value.trim();
+  const phone = byId("bookPhone").value.replace(/\\D/g, "");
+  const eventName = byId("bookEvent").value;
+  const city = byId("bookCity").value.trim();
+  const details = byId("bookDetails").value.trim();
+  if (!name || !/^\\d{10}$/.test(phone)) {
+    byId("bookMsg").textContent = "कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।";
+    return;
+  }
+  byId("submitBooking").disabled = true;
+  byId("bookMsg").textContent = "Request भेजी जा रही है…";
+  const { error } = await supabase.from("cricket_pro_interest_requests").insert({
+    player_team_name: name, mobile_last4: phone.slice(-4),
+    registration_type: eventName === "Local T20 Cup" ? "Cricket Tournament" : "Cricket Match",
+    city, details, status: "Pending"
+  });
+  byId("submitBooking").disabled = false;
+  if (error) {
+    byId("bookMsg").textContent = "Request सेव नहीं हुई: " + error.message;
+    return;
+  }
+  byId("bookMsg").textContent = "आपकी request Cricket Pro को भेज दी गई है। मोबाइल के केवल आखिरी 4 अंक सुरक्षित रखे गए हैं।";
+  byId("bookName").value = "";
+  byId("bookPhone").value = "";
+  byId("bookCity").value = "";
+  byId("bookDetails").value = "";
+  byId("bookings").textContent = "Request successfully submitted.";
+};
 supabase.auth.getSession().then(({ data }) => {
-  if (data.session) status("आप Cricket Pro में लॉगिन हैं।");
+  if (data.session) {
+    status("आप Cricket Pro में लॉगिन हैं।");
+    checkAdminAccess();
+  }
 });
 </script>
 
