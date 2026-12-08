@@ -1,20 +1,30 @@
 # Cricket Pro
 
-Green-themed sports community website preview.
+Green-themed sports community website. This repository is a static HTML site; no build step or package installation is required.
 
 ## Deploy on Vercel
-1. Sign in to Vercel.
-2. Choose **Add New → Project**.
-3. Import the GitHub repository `kumarbrothers30-hue/Cricket-Pro-Online`.
-4. Framework preset: **Other**. Build command: leave blank. Output directory: leave blank (repository root).
-5. Deploy.
+1. Select the existing GitHub repository: `kumarbrothers30-hue/Cricket-Pro-Online`.
+2. Framework preset: **Other**.
+3. Root directory: repository root.
+4. Build command: leave blank.
+5. Output directory: leave blank (repository root).
+6. Deploy.
 
-## Current preview features
-- Cricket and football sample match cards
-- Tournament and friendly-match interest form (browser-local demo data)
-- Virtual demo coin balance (no cash value)
-- Community leaderboard sample
-- Admin dashboard preview
+## Connected features
+- Cricket and football match cards (sample data only; no live score provider is connected).
+- Match and tournament interest requests saved to Supabase.
+- Only the last four digits of a submitted mobile number are stored for an interest request.
+- Phone OTP sign-in flow using Supabase Auth.
+- Member profile upsert after successful OTP verification.
+- Admin dashboard entry is checked with the server-side `is_cricket_pro_admin()` function; authorized admins can view recent interest requests.
+- Virtual coin wallet and leaderboard preview (local/demo data only).
 
-## Not production-connected yet
-Live scores, SMS OTP, Supabase persistence, verified admin authorization, real tournament operations, and production security still require provider credentials and configuration. Do not enter secret keys into client-side files.
+## Still requires configuration or implementation
+- SMS OTP delivery: configure the Supabase Auth SMS Hook and the `SEND_SMS_HOOK_SECRET`, `MSG91_AUTH_KEY`, and `MSG91_TEMPLATE_ID` Edge Function secrets privately in Supabase. Never put these secrets in frontend code or GitHub.
+- Live cricket/football scores: connect and configure the selected provider (Sportmonks).
+- Real tournament operations, payment processing for lawful non-wagering services, and additional production admin workflows.
+- The wallet is virtual/demo only. No real-money betting, deposits, or withdrawals are enabled.
+- Before public launch, complete end-to-end browser testing and review Supabase security settings.
+
+## Static hosting
+The site entry point is `index.html`. Vercel can serve it directly as a static site; no `package.json`, framework build, or custom `vercel.json` is required for this layout.
