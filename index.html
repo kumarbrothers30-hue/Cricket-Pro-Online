@@ -29,7 +29,7 @@
 <section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">1,000</div><p class="muted">Virtual coins for testing the interface. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
 <section id="leaderboard" class="page hidden"><div class="section-head"><div><div class="eyebrow">Community activity</div><h2>Leaderboard</h2></div><span class="tag">WEEKLY DEMO</span></div><div class="card"><div class="rowline"><b>Rank · Player</b><b>Points</b></div><hr style="border-color:var(--line)"><div class="rowline"><span>🥇 1 · CricketFan</span><b>980</b></div><div class="rowline"><span>🥈 2 · MatchMaster</span><b>860</b></div><div class="rowline"><span>🥉 3 · ProPlayer</span><b>740</b></div><div class="rowline"><span>4 · NewChampion</span><b>620</b></div></div></section>
 <section id="admin" class="page hidden"><div class="section-head"><div><div class="eyebrow">Management</div><h2>Admin Dashboard</h2></div><span class="tag">PREVIEW</span></div><div class="notice">Admin preview only. Secure administrator authentication and server-side permissions must be configured before production use.</div><div class="grid"><div class="card"><div class="muted">Booking requests on this browser</div><div class="stat" id="adminBookings">0</div></div><div class="card"><div class="muted">Demo wallet balance</div><div class="stat" id="adminBalance">1,000</div></div><div class="card"><div class="muted">Platform status</div><div class="stat" style="font-size:20px">Preview</div></div></div></section>
-<section id="account" class="page hidden"><div class="section-head"><div><div class="eyebrow">Member area</div><h2>Join Cricket Pro</h2></div></div><div class="card" style="max-width:520px"><p class="muted">Create a local demo profile to preview the member experience. SMS OTP and secure account storage are not connected yet.</p><div class="field"><label>Your name</label><input id="memberName" placeholder="Full name"></div><div class="field"><label>Mobile number</label><input id="memberPhone" maxlength="10" placeholder="10-digit mobile number"></div><button class="btn" id="saveMember">Continue in demo</button><p id="memberMsg" class="muted"></p></div></section>
+<section id="account" class="page hidden"><div class="section-head"><div><div class="eyebrow">Secure member access</div><h2>Join Cricket Pro</h2></div></div><div class="card" style="max-width:520px"><p class="muted">अपने मोबाइल नंबर पर OTP मँगाएँ। भारत के नंबर के लिए 10 अंकों का मोबाइल नंबर दर्ज करें।</p><div class="field"><label>Your name</label><input id="memberName" placeholder="Full name" autocomplete="name"></div><div class="field"><label>Mobile number</label><input id="memberPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div><button class="btn" id="otpSendBtn">Send SMS OTP</button><div id="otpVerifyArea" class="hidden"><div class="field"><label>SMS OTP</label><input id="otpCode" inputmode="numeric" maxlength="8" placeholder="Enter OTP" autocomplete="one-time-code"></div><button class="btn" id="verifyOtpBtn">Verify OTP</button><button class="ghost" id="resendOtpBtn" type="button">Resend OTP</button></div><p id="accountStatus" class="muted" role="status" aria-live="polite">SMS verification setup is being connected.</p></div></section>
 </main>
 <footer class="footer"><div class="wrap"><b>CRICKET PRO</b> · Green Sports Community<br>Demo website. Sample scores and local demo data only. Live data, SMS OTP, database sync and production admin security require service configuration.<div style="margin-top:10px"><button class="ghost" data-go="admin">Admin preview</button></div></div></footer>
 <script>
@@ -41,5 +41,59 @@ function renderBookings(){const a=get('cpBookings',[]);document.getElementById('
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('submitBooking').onclick=()=>{let name=document.getElementById('bookName').value.trim(),phone=document.getElementById('bookPhone').value.trim(),event=document.getElementById('bookEvent').value;if(!name||!/^\d{10}$/.test(phone)){document.getElementById('bookMsg').textContent='Enter your name and a valid 10-digit mobile number.';return}let a=get('cpBookings',[]);a.push({name,phone,event,at:new Date().toISOString()});set('cpBookings',a);document.getElementById('bookMsg').textContent='Demo request saved on this device.';renderBookings()};
 let balance=get('cpBalance',1000);function refreshWallet(){document.getElementById('balance').textContent=balance.toLocaleString('en-IN');document.getElementById('adminBalance').textContent=balance.toLocaleString('en-IN')}document.getElementById('claimCoins').onclick=()=>{balance+=100;set('cpBalance',balance);refreshWallet()};function refreshAdmin(){renderBookings();refreshWallet()}
-document.getElementById('saveMember').onclick=()=>{let n=document.getElementById('memberName').value.trim(),p=document.getElementById('memberPhone').value.trim();if(!n||!/^\d{10}$/.test(p)){document.getElementById('memberMsg').textContent='Please enter name and valid 10-digit mobile.';return}set('cpMember',{name:n,phone:p});document.getElementById('memberMsg').textContent='Demo profile saved on this device. SMS verification is not active.'};renderBookings();refreshWallet();
-</script></body></html>
+renderBookings();refreshWallet();
+</script>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const supabase = createClient(
+  "https://awtlytovpgoczexpajrp.supabase.co",
+  "sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_"
+);
+const byId = (id) => document.getElementById(id);
+let activePhone = "";
+const status = (message) => { byId("accountStatus").textContent = message; };
+const normalizedPhone = () => {
+  const raw = byId("memberPhone").value.replace(/\D/g, "");
+  return /^\d{10}$/.test(raw) ? "+91" + raw : "";
+};
+async function sendOtp() {
+  const phone = normalizedPhone();
+  if (!byId("memberName").value.trim()) return status("कृपया अपना नाम लिखें।");
+  if (!phone) return status("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।");
+  activePhone = phone;
+  byId("otpSendBtn").disabled = true;
+  status("OTP भेजा जा रहा है…");
+  const { error } = await supabase.auth.signInWithOtp({ phone, options: { channel: "sms" } });
+  byId("otpSendBtn").disabled = false;
+  if (error) return status("OTP नहीं भेजा जा सका: " + error.message);
+  byId("otpVerifyArea").classList.remove("hidden");
+  status("OTP भेजने का अनुरोध सफल हुआ। SMS आने पर OTP दर्ज करके Verify करें।");
+}
+async function verifyOtp() {
+  const token = byId("otpCode").value.replace(/\D/g, "");
+  if (!activePhone || token.length < 4) return status("कृपया SMS में आया OTP दर्ज करें।");
+  byId("verifyOtpBtn").disabled = true;
+  status("OTP जाँचा जा रहा है…");
+  const { data, error } = await supabase.auth.verifyOtp({ phone: activePhone, token, type: "sms" });
+  byId("verifyOtpBtn").disabled = false;
+  if (error) return status("OTP सत्यापित नहीं हुआ: " + error.message);
+  const fullName = byId("memberName").value.trim();
+  if (fullName) {
+    const { error: profileError } = await supabase.auth.updateUser({ data: { full_name: fullName } });
+    if (profileError) status("लॉगिन सफल है, लेकिन नाम सेव नहीं हुआ: " + profileError.message);
+    else status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
+  } else {
+    status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
+  }
+  byId("otpVerifyArea").classList.add("hidden");
+}
+byId("otpSendBtn").addEventListener("click", sendOtp);
+byId("resendOtpBtn").addEventListener("click", sendOtp);
+byId("verifyOtpBtn").addEventListener("click", verifyOtp);
+supabase.auth.getSession().then(({ data }) => {
+  if (data.session) status("आप Cricket Pro में लॉगिन हैं।");
+});
+</script>
+
+</body></html>
