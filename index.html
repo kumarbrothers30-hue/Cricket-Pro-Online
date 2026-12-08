@@ -20,11 +20,11 @@
 <div class="card"><div class="feature-icon">⚽</div><h3>Football Zone</h3><p class="muted">Follow football fixtures and sample scores.</p><button class="btn alt" data-go="football">Open Football</button></div>
 <div class="card"><div class="feature-icon">🏆</div><h3>Tournaments</h3><p class="muted">Register interest in community tournaments.</p><button class="btn alt" data-go="tournaments">Explore</button></div></div></div>
 </section>
-<section id="cricket" class="page hidden"><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Cricket Matches</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid">
+<section id="cricket" class="page hidden"><div class="card" style="margin:15px 0"><div class="rowline"><b>Sportmonks Live Cricket</b><button class="btn alt" id="refreshCricket">Refresh</button></div><div id="liveCricket" class="muted">Live score connection तैयार है। API key जुड़ने पर यहाँ असली स्कोर दिखेंगे।</div></div><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Cricket Matches</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid">
 <div class="card"><span class="tag">T20 · DEMO</span><div class="match"><div><div class="teams">🇮🇳 India</div><div class="teams">🇦🇺 Australia</div></div><div class="score-sm">182/4</div></div><div class="rowline"><span>India batting · 18.2 ov</span><span>Live demo</span></div></div>
 <div class="card"><span class="tag">ODI · UPCOMING</span><div class="match"><div><div class="teams">🇿🇦 South Africa</div><div class="teams">🏴 England</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Tomorrow · 2:00 PM</span><span>Fixture sample</span></div></div>
 <div class="card"><span class="tag">TEST · UPCOMING</span><div class="match"><div><div class="teams">🇳🇿 New Zealand</div><div class="teams">🇵🇰 Pakistan</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Friday · 9:30 AM</span><span>Fixture sample</span></div></div></div></section>
-<section id="football" class="page hidden"><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Football Zone</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid"><div class="card"><span class="tag">DEMO SCORE</span><div class="match"><div><div class="teams">🇪🇸 Real Madrid</div><div class="teams">🏴 Man City</div></div><div class="score-sm">2 - 1</div></div><div class="rowline"><span>72′</span><span>Sample only</span></div></div><div class="card"><span class="tag">UPCOMING</span><div class="match"><div><div class="teams">🇩🇪 Bayern</div><div class="teams">🇫🇷 PSG</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Saturday · 8:00 PM</span><span>Fixture sample</span></div></div></div></section>
+<section id="football" class="page hidden"><div class="card" style="margin:15px 0"><div class="rowline"><b>Sportmonks Live Football</b><button class="btn alt" id="refreshFootball">Refresh</button></div><div id="liveFootball" class="muted">Live score connection तैयार है। API key जुड़ने पर यहाँ असली स्कोर दिखेंगे।</div></div><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Football Zone</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid"><div class="card"><span class="tag">DEMO SCORE</span><div class="match"><div><div class="teams">🇪🇸 Real Madrid</div><div class="teams">🏴 Man City</div></div><div class="score-sm">2 - 1</div></div><div class="rowline"><span>72′</span><span>Sample only</span></div></div><div class="card"><span class="tag">UPCOMING</span><div class="match"><div><div class="teams">🇩🇪 Bayern</div><div class="teams">🇫🇷 PSG</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Saturday · 8:00 PM</span><span>Fixture sample</span></div></div></div></section>
 <section id="tournaments" class="page hidden"><div class="section-head"><div><div class="eyebrow">Join the community</div><h2>Match & Tournament Booking</h2></div></div><div class="grid"><div class="card"><span class="feature-icon">🏆</span><h3>Local T20 Cup</h3><p class="muted">Community cricket tournament · Team registration interest.</p><button class="btn" data-book="Local T20 Cup">Register Interest</button></div><div class="card"><span class="feature-icon">🏏</span><h3>Weekend Friendly</h3><p class="muted">Friendly match booking · Player registration interest.</p><button class="btn" data-book="Weekend Friendly">Register Interest</button></div><div class="card"><h3>Booking request</h3><div class="field"><label>Your name</label><input id="bookName" placeholder="Enter name"></div><div class="field"><label>Mobile number</label><input id="bookPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric"></div><div class="field"><label>City</label><input id="bookCity" placeholder="Your city" maxlength="100"></div><div class="field"><label>Details (optional)</label><input id="bookDetails" placeholder="Team / player details" maxlength="1000"></div><div class="field"><label>Event</label><select id="bookEvent"><option>Local T20 Cup</option><option>Weekend Friendly</option></select></div><button class="btn" id="submitBooking">Submit request</button><p class="muted" id="bookMsg">Booking interest is sent securely to Cricket Pro. Only the last 4 mobile digits are stored.</p></div></div><div id="bookingList" class="card" style="margin-top:15px"><h3>My booking requests</h3><div id="bookings" class="muted">No requests yet.</div></div></section>
 <section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">1,000</div><p class="muted">Virtual coins for testing the interface. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
 <section id="leaderboard" class="page hidden"><div class="section-head"><div><div class="eyebrow">Community activity</div><h2>Leaderboard</h2></div><span class="tag">WEEKLY DEMO</span></div><div class="card"><div class="rowline"><b>Rank · Player</b><b>Points</b></div><hr style="border-color:var(--line)"><div class="rowline"><span>🥇 1 · CricketFan</span><b>980</b></div><div class="rowline"><span>🥈 2 · MatchMaster</span><b>860</b></div><div class="rowline"><span>🥉 3 · ProPlayer</span><b>740</b></div><div class="rowline"><span>4 · NewChampion</span><b>620</b></div></div></section>
@@ -33,7 +33,7 @@
 </main>
 <footer class="footer"><div class="wrap"><b>CRICKET PRO</b> · Green Sports Community<br>Demo website. Sample scores and local demo data only. Live data, SMS OTP, database sync and production admin security require service configuration.<div style="margin-top:10px"><button class="ghost" data-go="admin">Admin preview</button></div></div></footer>
 <script>
-const pages=[...document.querySelectorAll('.page')];function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')refreshAdmin()}
+const pages=[...document.querySelectorAll('.page')];function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')refreshAdmin();if(id==='cricket')loadLiveScores("cricket");if(id==='football')loadLiveScores("football")}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{go(b.dataset.page);closeMenu()});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));const menu=document.getElementById('mainLinks'),menuBtn=document.getElementById('menuToggle');function closeMenu(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}menuBtn.onclick=()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))};document.getElementById('loginBtn').onclick=()=>go('account');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.getElementById('bookEvent').value=b.dataset.book;document.getElementById('bookName').focus()});
@@ -134,6 +134,42 @@ document.addEventListener("click", async (event) => {
     status("Admin Dashboard खोलने के लिए Admin OTP से लॉगिन जरूरी है।");
   }
 }, true);
+
+const liveUrl = "https://awtlytovpgoczexpajrp.supabase.co/functions/v1/sports-live";
+const liveKey = "sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_";
+function liveName(item, sport) {
+  if (sport === "cricket") return [item.localteam?.name || item.localteam_name || "Team 1", item.visitorteam?.name || item.visitorteam_name || "Team 2"].join(" vs ");
+  if (item.name) return item.name;
+  const parts = item.participants || [];
+  return parts.map(p => p.name).join(" vs ") || "Match";
+}
+async function loadLiveScores(sport) {
+  const target = byId(sport === "cricket" ? "liveCricket" : "liveFootball");
+  if (!target) return;
+  target.textContent = "Sportmonks से live scores लोड हो रहे हैं…";
+  try {
+    const response = await fetch(liveUrl + "?sport=" + sport, { headers: { apikey: liveKey, Authorization: "Bearer " + liveKey } });
+    const payload = await response.json();
+    if (!response.ok) {
+      target.textContent = payload.message || (payload.error === "SPORTMONKS_NOT_CONFIGURED" ? "Sportmonks API token अभी Supabase में सेट नहीं है। Sample scores नीचे बने रहेंगे।" : "Live scores अभी उपलब्ध नहीं हैं।");
+      return;
+    }
+    const data = payload.result?.data || [];
+    if (!data.length) { target.textContent = "इस समय कोई live match provider से नहीं मिला।"; return; }
+    target.innerHTML = data.slice(0, 10).map(item => {
+      const score = sport === "cricket"
+        ? (item.runs?.[0]?.score || item.scoreboards?.map(s => s.total || s.score).filter(Boolean).join(" · ") || "Score update")
+        : ((item.scores || []).map(s => s.score?.goals ?? s.goals ?? "").filter(v => v !== "").join(" - ") || "Score update");
+      const state = item.state?.name || item.status || item.note || "Live";
+      return '<div class="rowline" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>' + escapeHtml(liveName(item,sport)) + '</b><br><small>' + escapeHtml(state) + '</small></span><b>' + escapeHtml(score) + '</b></div>';
+    }).join("");
+  } catch {
+    target.textContent = "Live score connection नहीं हो पाया। Sample scores दिखाए जा रहे हैं।";
+  }
+}
+byId("refreshCricket")?.addEventListener("click", () => loadLiveScores("cricket"));
+byId("refreshFootball")?.addEventListener("click", () => loadLiveScores("football"));
+
 byId("submitBooking").onclick = async () => {
   const name = byId("bookName").value.trim();
   const phone = byId("bookPhone").value.replace(/\D/g, "");
