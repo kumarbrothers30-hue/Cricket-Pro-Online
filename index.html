@@ -121,11 +121,11 @@ document.addEventListener("click", async (event) => {
 }, true);
 byId("submitBooking").onclick = async () => {
   const name = byId("bookName").value.trim();
-  const phone = byId("bookPhone").value.replace(/\\D/g, "");
+  const phone = byId("bookPhone").value.replace(/\D/g, "");
   const eventName = byId("bookEvent").value;
   const city = byId("bookCity").value.trim();
   const details = byId("bookDetails").value.trim();
-  if (!name || !/^\\d{10}$/.test(phone)) {
+  if (!name || !/^\d{10}$/.test(phone)) {
     byId("bookMsg").textContent = "कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।";
     return;
   }
