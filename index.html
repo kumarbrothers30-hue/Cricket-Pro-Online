@@ -155,27 +155,47 @@ async function checkAdminAccess() {
     return true;
   }
   byId("adminRequestList").innerHTML = rows.length ? rows.map(row =>
-    '<div class="rowline"><span><b>' + escapeHtml(row.player_team_name) + '</b> · ' +
+    '<div class="card" style="margin:8px 0;padding:12px"><div class="rowline"><span><b>' + escapeHtml(row.player_team_name) + '</b> · ' +
     escapeHtml(row.registration_type) + ' · ' + escapeHtml(row.city || 'City not given') +
-    '<br><small>Mobile ending ' + escapeHtml(row.mobile_last4) + ' · ' +
-    escapeHtml(row.status) + '</small></span><span>' +
-    escapeHtml(new Date(row.created_at).toLocaleDateString('en-IN')) + '</span></div>'
+    '<br><small>Mobile ending ' + escapeHtml(row.mobile_last4) + ' · Submitted ' +
+    escapeHtml(new Date(row.created_at).toLocaleDateString('en-IN')) + '</small></span><b>' + escapeHtml(row.status) + '</b></div>' +
+    '<div class="actions"><select data-status-select="interest" data-id="' + escapeHtml(row.id) + '"><option value="Pending"' + (row.status === 'Pending' ? ' selected' : '') + '>Pending</option><option value="Approved"' + (row.status === 'Approved' ? ' selected' : '') + '>Approved</option><option value="Rejected"' + (row.status === 'Rejected' ? ' selected' : '') + '>Rejected</option></select><button class="btn alt" data-status-save="interest" data-id="' + escapeHtml(row.id) + '">Update status</button></div></div>'
   ).join('') : "अभी कोई request नहीं है।";
   const { data: registrations, error: registrationError } = await supabase.from("cricket_pro_registrations")
-    .select("id, registration_type, event_name, team_name, captain_name, city, number_of_players, preferred_date, status, created_at")
+    .select("id, registration_type, event_name, team_name, captain_name, mobile_number, city, number_of_players, preferred_date, status, created_at")
     .order("created_at", { ascending: false }).limit(100);
   if (registrationError) {
     byId("adminRegistrationList").textContent = "Registrations load नहीं हो सकीं: " + registrationError.message;
   } else {
     byId("adminRegistrationList").innerHTML = registrations.length ? registrations.map(row =>
-      '<div class="rowline"><span><b>' + escapeHtml(row.team_name || row.captain_name || 'Registration') + '</b> · ' +
+      '<div class="card" style="margin:8px 0;padding:12px"><div class="rowline"><span><b>' + escapeHtml(row.team_name || row.captain_name || 'Registration') + '</b> · ' +
       escapeHtml(row.event_name || row.registration_type || '') + ' · ' + escapeHtml(row.city || '') +
-      '<br><small>' + escapeHtml(row.number_of_players || '') + ' players · ' + escapeHtml(row.status) + '</small></span><span>' +
-      escapeHtml(row.preferred_date || new Date(row.created_at).toLocaleDateString('en-IN')) + '</span></div>'
+      '<br><small>Captain: ' + escapeHtml(row.captain_name || '') + ' · Mobile: ' + escapeHtml(row.mobile_number || '') +
+      ' · ' + escapeHtml(row.number_of_players || '') + ' players · ' + escapeHtml(row.preferred_date || 'Date not set') +
+      '</small></span><b>' + escapeHtml(row.status) + '</b></div>' +
+      '<div class="actions"><select data-status-select="registration" data-id="' + escapeHtml(row.id) + '"><option value="Pending"' + (row.status === 'Pending' ? ' selected' : '') + '>Pending</option><option value="Approved"' + (row.status === 'Approved' ? ' selected' : '') + '>Approved</option><option value="Rejected"' + (row.status === 'Rejected' ? ' selected' : '') + '>Rejected</option></select><button class="btn alt" data-status-save="registration" data-id="' + escapeHtml(row.id) + '">Update status</button></div></div>'
     ).join('') : "अभी कोई registration record नहीं है।";
   }
   return true;
 }
+byId("admin").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-status-save]");
+  if (!button) return;
+  if (!(await checkAdminAccess())) return;
+  const kind = button.dataset.statusSave;
+  const table = kind === "interest" ? "cricket_pro_interest_requests" : "cricket_pro_registrations";
+  const select = byId("admin").querySelector('[data-status-select="' + kind + '"][data-id="' + button.dataset.id + '"]');
+  if (!select) return;
+  button.disabled = true;
+  const { error } = await supabase.from(table).update({ status: select.value }).eq("id", button.dataset.id);
+  button.disabled = false;
+  if (error) {
+    byId("adminStatus").textContent = "Status update नहीं हुआ: " + error.message;
+    return;
+  }
+  byId("adminStatus").textContent = "Status update हो गया।";
+  await checkAdminAccess();
+});
 document.addEventListener("click", async (event) => {
   const link = event.target.closest('[data-go="admin"]');
   if (!link) return;
