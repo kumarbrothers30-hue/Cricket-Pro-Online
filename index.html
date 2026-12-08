@@ -129,6 +129,8 @@ async function verifyOtp() {
     status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
   }
   await checkAdminAccess();
+  await loadWallet();
+  await loadLeaderboard("weekly");
   byId("otpVerifyArea").classList.add("hidden");
 }
 byId("otpSendBtn").addEventListener("click", sendOtp);
