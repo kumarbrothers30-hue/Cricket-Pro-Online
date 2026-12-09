@@ -37,6 +37,9 @@ Green-themed sports community website. This repository is a static HTML site; no
 
 The deployed `send-sms` function validates the signed Supabase Auth Hook request before calling MSG91. Never put provider secrets in frontend code, GitHub, screenshots, or chat.
 
+### MSG91 AuthKey IP security note
+Supabase Edge Functions do not provide a single stable outbound IP address for IP allowlisting. MSG91 documents that AuthKey API Security/IP Whitelisting can be disabled by editing the AuthKey. For this Supabase Edge Function integration, use that option only if MSG91 allows it for your account; then protect the AuthKey with a least-privilege MSG91 rule limited to the required OTP/SMS service and keep it only in Supabase Edge Function Secrets. Do not whitelist a guessed laptop IP or a made-up address. If MSG91 requires IP allowlisting to remain enabled, use a dedicated outbound proxy with a static IP (additional hosting and setup required) and whitelist that proxy IP instead. Reference: https://msg91.com/help/api/what-do-you-mean-by-api-security and https://supabase.com/kb/troubleshooting/why-supabase-edge-functions-cannot-provide-static-egress-ips-for-whitelisting-3d78b0.
+
 ### Sportmonks live scores
 Add these under **Edge Functions → Secrets**:
 - `SPORTMONKS_CRICKET_TOKEN`
