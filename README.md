@@ -17,6 +17,7 @@ Green-themed sports community website. This repository is a static HTML site; no
 - Phone OTP sign-in flow using Supabase Auth.
 - Member profile upsert after successful OTP verification.
 - Admin dashboard access is checked server-side with `is_cricket_pro_admin()`; authorized admins can view recent interest requests and registration records and update their statuses.
+- Daily Cricket Basics quiz submits answers to a server-side Supabase RPC; the database enforces one attempt per UTC day and awards non-cash demo points. A perfect score is marked certificate-eligible in the UI.
 - Weekly, monthly, and all-time leaderboard views read quiz rankings from the Supabase RPC.
 - Virtual demo wallet is stored in Supabase with row-level security and a daily 100-coin claim limit; coins have no cash value.
 - Demo wallet and quiz submissions are authenticated-only; anonymous users cannot execute their RPCs.
