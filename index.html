@@ -26,13 +26,13 @@
 <div class="card"><span class="tag">TEST · UPCOMING</span><div class="match"><div><div class="teams">🇳🇿 New Zealand</div><div class="teams">🇵🇰 Pakistan</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Friday · 9:30 AM</span><span>Fixture sample</span></div></div></div></section>
 <section id="football" class="page hidden"><div class="card" style="margin:15px 0"><div class="rowline"><b>Sportmonks Live Football</b><button class="btn alt" id="refreshFootball">Refresh</button></div><div id="liveFootball" class="muted">Live score connection तैयार है। API key जुड़ने पर यहाँ असली स्कोर दिखेंगे।</div></div><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Football Zone</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid"><div class="card"><span class="tag">DEMO SCORE</span><div class="match"><div><div class="teams">🇪🇸 Real Madrid</div><div class="teams">🏴 Man City</div></div><div class="score-sm">2 - 1</div></div><div class="rowline"><span>72′</span><span>Sample only</span></div></div><div class="card"><span class="tag">UPCOMING</span><div class="match"><div><div class="teams">🇩🇪 Bayern</div><div class="teams">🇫🇷 PSG</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Saturday · 8:00 PM</span><span>Fixture sample</span></div></div></div></section>
 <section id="tournaments" class="page hidden"><div class="section-head"><div><div class="eyebrow">Join the community</div><h2>Match & Tournament Booking</h2></div></div><div class="grid"><div class="card"><span class="feature-icon">🏆</span><h3>Local T20 Cup</h3><p class="muted">Community cricket tournament · Team registration interest.</p><button class="btn" data-book="Local T20 Cup">Register Interest</button></div><div class="card"><span class="feature-icon">🏏</span><h3>Weekend Friendly</h3><p class="muted">Friendly match booking · Player registration interest.</p><button class="btn" data-book="Weekend Friendly">Register Interest</button></div><div class="card"><h3>Booking request</h3><div class="field"><label>Your name</label><input id="bookName" placeholder="Enter name"></div><div class="field"><label>Mobile number</label><input id="bookPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric"></div><div class="field"><label>City</label><input id="bookCity" placeholder="Your city" maxlength="100"></div><div class="field"><label>Details (optional)</label><input id="bookDetails" placeholder="Team / player details" maxlength="1000"></div><div class="field"><label>Event</label><select id="bookEvent"><option>Local T20 Cup</option><option>Weekend Friendly</option></select></div><button class="btn" id="submitBooking">Submit request</button><p class="muted" id="bookMsg">Booking interest is sent securely to Cricket Pro. Only the last 4 mobile digits are stored.</p></div></div><div class="card" style="margin-top:15px"><h3>Team / Player Registration</h3><p class="muted">Cricket match या tournament के लिए अपनी registration details भेजें।</p><div class="grid"><div class="field"><label>Registration type</label><select id="regType"><option>Team Registration</option><option>Player Registration</option></select></div><div class="field"><label>Event name</label><input id="regEvent" maxlength="120" placeholder="Tournament / match name"></div><div class="field"><label>Team name</label><input id="regTeam" maxlength="120" placeholder="Team name"></div><div class="field"><label>Captain / Player name</label><input id="regCaptain" maxlength="120" placeholder="Full name"></div><div class="field"><label>Mobile number</label><input id="regPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div><div class="field"><label>City</label><input id="regCity" maxlength="100" placeholder="Your city"></div><div class="field"><label>Number of players</label><select id="regPlayers"><option value="1">1</option><option value="2-5">2-5</option><option value="6-10">6-10</option><option value="11-15">11-15</option><option value="16-20">16-20</option></select></div><div class="field"><label>Preferred date (optional)</label><input id="regDate" type="date"></div></div><div class="field"><label>Additional details (optional)</label><input id="regDetails" maxlength="1000" placeholder="Any details"></div><button class="btn" id="submitRegistration">Submit registration</button><p class="muted" id="regMsg" role="status">Your details are sent to the Cricket Pro admin for review.</p></div><div id="bookingList" class="card" style="margin-top:15px"><h3>My booking requests</h3><div id="bookings" class="muted">Your requests will be confirmed by the Cricket Pro team.</div></div></section>
-<section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">Login required</div><p class="muted">Virtual coins are saved securely to your Cricket Pro account. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button><p id="walletStatus" class="muted" role="status">Login with mobile OTP to load your demo wallet.</p></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
-<section id="quiz" class="page hidden"><div class="section-head"><div><div class="eyebrow">Safe community activity</div><h2>Cricket Basics Quiz</h2></div><span class="tag">5 QUESTIONS · DEMO POINTS</span></div><div class="notice">एक दिन में एक प्रयास। सही उत्तर पर 10 points मिलेंगे। Points का कोई cash value नहीं है।</div><form id="cricketQuizForm" class="card"><div class="field"><label>1. एक सामान्य ODI पारी में प्रत्येक टीम को कितने ओवर मिलते हैं?</label><label><input type="radio" name="q1" value="a" required> 20</label><label><input type="radio" name="q1" value="b"> 50</label><label><input type="radio" name="q1" value="c"> 90</label></div><div class="field"><label>2. क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?</label><label><input type="radio" name="q2" value="a" required> 5</label><label><input type="radio" name="q2" value="b"> 6</label><label><input type="radio" name="q2" value="c"> 8</label></div><div class="field"><label>3. LBW का पूरा नाम क्या है?</label><label><input type="radio" name="q3" value="a" required> Leg Before Wicket</label><label><input type="radio" name="q3" value="b"> Long Ball Wide</label><label><input type="radio" name="q3" value="c"> Left Behind Wicket</label></div><div class="field"><label>4. विकेट के पीछे खड़ा खिलाड़ी कौन होता है?</label><label><input type="radio" name="q4" value="a" required> Bowler</label><label><input type="radio" name="q4" value="b"> Wicketkeeper</label><label><input type="radio" name="q4" value="c"> Umpire</label></div><div class="field"><label>5. क्रिकेट पिच की लंबाई कितनी होती है?</label><label><input type="radio" name="q5" value="a" required> 20 yards</label><label><input type="radio" name="q5" value="b"> 24 yards</label><label><input type="radio" name="q5" value="c"> 22 yards</label></div><button class="btn" id="submitQuiz" type="submit">Submit Quiz</button><p id="quizStatus" class="muted" role="status" aria-live="polite">पहले mobile OTP से login करें।</p></form></section>
+<section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">Login required</div><p class="muted">Virtual coins are saved securely to your Cricket Pro account. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button><p id="walletStatus" class="muted" role="status">Login with email OTP to load your demo wallet.</p></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
+<section id="quiz" class="page hidden"><div class="section-head"><div><div class="eyebrow">Safe community activity</div><h2>Cricket Basics Quiz</h2></div><span class="tag">5 QUESTIONS · DEMO POINTS</span></div><div class="notice">एक दिन में एक प्रयास। सही उत्तर पर 10 points मिलेंगे। Points का कोई cash value नहीं है।</div><form id="cricketQuizForm" class="card"><div class="field"><label>1. एक सामान्य ODI पारी में प्रत्येक टीम को कितने ओवर मिलते हैं?</label><label><input type="radio" name="q1" value="a" required> 20</label><label><input type="radio" name="q1" value="b"> 50</label><label><input type="radio" name="q1" value="c"> 90</label></div><div class="field"><label>2. क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?</label><label><input type="radio" name="q2" value="a" required> 5</label><label><input type="radio" name="q2" value="b"> 6</label><label><input type="radio" name="q2" value="c"> 8</label></div><div class="field"><label>3. LBW का पूरा नाम क्या है?</label><label><input type="radio" name="q3" value="a" required> Leg Before Wicket</label><label><input type="radio" name="q3" value="b"> Long Ball Wide</label><label><input type="radio" name="q3" value="c"> Left Behind Wicket</label></div><div class="field"><label>4. विकेट के पीछे खड़ा खिलाड़ी कौन होता है?</label><label><input type="radio" name="q4" value="a" required> Bowler</label><label><input type="radio" name="q4" value="b"> Wicketkeeper</label><label><input type="radio" name="q4" value="c"> Umpire</label></div><div class="field"><label>5. क्रिकेट पिच की लंबाई कितनी होती है?</label><label><input type="radio" name="q5" value="a" required> 20 yards</label><label><input type="radio" name="q5" value="b"> 24 yards</label><label><input type="radio" name="q5" value="c"> 22 yards</label></div><button class="btn" id="submitQuiz" type="submit">Submit Quiz</button><p id="quizStatus" class="muted" role="status" aria-live="polite">पहले email OTP से login करें।</p></form></section>
 <section id="leaderboard" class="page hidden"><div class="section-head"><div><div class="eyebrow">Community activity</div><h2>Leaderboard</h2></div><span class="tag">DATABASE RANKINGS</span></div><div class="card"><div class="tabs"><button class="active" data-period="weekly">Weekly</button><button data-period="monthly">Monthly</button><button data-period="all_time">All time</button></div><div id="leaderboardRows" class="muted">Sign in to load real quiz rankings.</div></div></section>
-<section id="admin" class="page hidden"><div class="section-head"><div><div class="eyebrow">Management</div><h2>Admin Dashboard</h2></div><span class="tag">ADMIN ONLY</span></div><div class="notice" id="adminStatus">Admin access की जाँच हो रही है।</div><div class="card"><h3>Booking & Interest Requests</h3><div id="adminRequestList" class="muted">Admin OTP से लॉगिन करने के बाद requests दिखाई देंगी।</div></div><div class="card" style="margin-top:15px"><h3>Registrations</h3><div id="adminRegistrationList" class="muted">Registration records यहाँ दिखेंगे।</div></div></section>
-<section id="account" class="page hidden"><div class="section-head"><div><div class="eyebrow">Secure member access</div><h2>Join Cricket Pro</h2></div></div><div class="card" style="max-width:520px"><p class="muted">अपने मोबाइल नंबर पर OTP मँगाएँ। भारत के नंबर के लिए 10 अंकों का मोबाइल नंबर दर्ज करें।</p><div class="field"><label>Your name</label><input id="memberName" placeholder="Full name" autocomplete="name"></div><div class="field"><label>Mobile number</label><input id="memberPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div><button class="btn" id="otpSendBtn">Send SMS OTP</button><div id="otpVerifyArea" class="hidden"><div class="field"><label>SMS OTP</label><input id="otpCode" inputmode="numeric" maxlength="8" placeholder="Enter OTP" autocomplete="one-time-code"></div><button class="btn" id="verifyOtpBtn">Verify OTP</button><button class="ghost" id="resendOtpBtn" type="button">Resend OTP</button></div><p id="accountStatus" class="muted" role="status" aria-live="polite">SMS verification setup is being connected.</p></div></section>
+<section id="admin" class="page hidden"><div class="section-head"><div><div class="eyebrow">Management</div><h2>Admin Dashboard</h2></div><span class="tag">ADMIN ONLY</span></div><div class="notice" id="adminStatus">Admin access की जाँच हो रही है।</div><div class="card"><h3>Booking & Interest Requests</h3><div id="adminRequestList" class="muted">Admin Email OTP से लॉगिन करने के बाद requests दिखाई देंगी।</div></div><div class="card" style="margin-top:15px"><h3>Registrations</h3><div id="adminRegistrationList" class="muted">Registration records यहाँ दिखेंगे।</div></div></section>
+<section id="account" class="page hidden"><div class="section-head"><div><div class="eyebrow">Secure member access</div><h2>Join Cricket Pro</h2></div></div><div class="card" style="max-width:520px"><p class="muted">अपने ईमेल पते पर 6 अंकों का OTP मँगाएँ।</p><div class="field"><label>Your name</label><input id="memberName" placeholder="Full name" autocomplete="name"></div><div class="field"><label>Email address</label><input id="memberEmail" type="email" placeholder="name@example.com" autocomplete="email"></div><button class="btn" id="otpSendBtn">Send Email OTP</button><div id="otpVerifyArea" class="hidden"><div class="field"><label>Email OTP</label><input id="otpCode" inputmode="numeric" maxlength="8" placeholder="Enter 6-digit code" autocomplete="one-time-code"></div><button class="btn" id="verifyOtpBtn">Verify Email OTP</button><button class="ghost" id="resendOtpBtn" type="button">Resend OTP</button></div><p id="accountStatus" class="muted" role="status" aria-live="polite">Email verification is ready after email template setup.</p></div></section>
 </main>
-<footer class="footer"><div class="wrap"><b>CRICKET PRO</b> · Green Sports Community<br>Demo website. Sample scores and local demo data only. Live data, SMS OTP, database sync and production admin security require service configuration.<div style="margin-top:10px"><button class="ghost" data-go="admin">Admin preview</button></div></div></footer>
+<footer class="footer"><div class="wrap"><b>CRICKET PRO</b> · Green Sports Community<br>Demo website. Sample scores and local demo data only. Live data, email OTP delivery, database sync and production admin security require service configuration.<div style="margin-top:10px"><button class="ghost" data-go="admin">Admin preview</button></div></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')refreshAdmin();if(id==='cricket')loadLiveScores("cricket");if(id==='football')loadLiveScores("football")}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{go(b.dataset.page);closeMenu()});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));const menu=document.getElementById('mainLinks'),menuBtn=document.getElementById('menuToggle');function closeMenu(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}menuBtn.onclick=()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))};document.getElementById('loginBtn').onclick=()=>go('account');
@@ -52,7 +52,7 @@ const supabase = createClient(
   "sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_"
 );
 const byId = (id) => document.getElementById(id);
-let activePhone = "";
+let activeEmail = "";
 let leaderboardPeriod = "weekly";
 async function loadLeaderboard(period = leaderboardPeriod) {
   leaderboardPeriod = period;
@@ -60,7 +60,7 @@ async function loadLeaderboard(period = leaderboardPeriod) {
   if (!target) return;
   target.textContent = "Leaderboard लोड हो रहा है…";
   const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) { target.textContent = "वास्तविक quiz rankings देखने के लिए पहले mobile OTP से login करें।"; return; }
+  if (!sessionData.session) { target.textContent = "वास्तविक quiz rankings देखने के लिए पहले email OTP से login करें।"; return; }
   const { data, error } = await supabase.rpc("get_cricket_pro_leaderboard", { p_period: period, p_limit: 50 });
   if (error) { target.textContent = "Leaderboard लोड नहीं हुआ: " + error.message; return; }
   target.innerHTML = data.length ? data.map(row =>
@@ -76,7 +76,7 @@ document.querySelectorAll("[data-period]").forEach(button => button.addEventList
 async function loadWallet() {
   const balanceEl = byId("balance"), statusEl = byId("walletStatus");
   const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) { balanceEl.textContent = "Login required"; statusEl.textContent = "Demo wallet के लिए mobile OTP से login करें।"; return; }
+  if (!sessionData.session) { balanceEl.textContent = "Login required"; statusEl.textContent = "Demo wallet के लिए email OTP से login करें।"; return; }
   const { data, error } = await supabase.from("cricket_pro_demo_wallets").select("balance").maybeSingle();
   if (error) { balanceEl.textContent = "Unavailable"; statusEl.textContent = "Wallet लोड नहीं हुआ: " + error.message; return; }
   if (!data) { balanceEl.textContent = "1,000"; statusEl.textContent = "पहली बार Claim करने पर आपका सुरक्षित demo wallet बन जाएगा।"; return; }
@@ -88,46 +88,46 @@ byId("claimCoins").addEventListener("click", async () => {
   button.disabled = true; statusEl.textContent = "Demo coins अपडेट हो रहे हैं…";
   const { data, error } = await supabase.rpc("claim_cricket_pro_demo_coins");
   button.disabled = false;
-  if (error) { statusEl.textContent = "पहले mobile OTP से login करें। " + error.message; return; }
+  if (error) { statusEl.textContent = "पहले email OTP से login करें। " + error.message; return; }
   byId("balance").textContent = Number(data.balance).toLocaleString("en-IN");
   statusEl.textContent = data.claimed ? "100 demo coins जुड़ गए।" : "आज के demo coins पहले ही claim हो चुके हैं।";
 });
 
 const status = (message) => { byId("accountStatus").textContent = message; };
-const normalizedPhone = () => {
-  const raw = byId("memberPhone").value.replace(/\D/g, "");
-  return /^\d{10}$/.test(raw) ? "+91" + raw : "";
-};
+const normalizedEmail = () => byId("memberEmail").value.trim().toLowerCase();
 async function sendOtp() {
-  const phone = normalizedPhone();
+  const email = normalizedEmail();
   if (!byId("memberName").value.trim()) return status("कृपया अपना नाम लिखें।");
-  if (!phone) return status("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।");
-  activePhone = phone;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return status("कृपया सही email address लिखें।");
+  activeEmail = email;
   byId("otpSendBtn").disabled = true;
-  status("OTP भेजा जा रहा है…");
-  const { error } = await supabase.auth.signInWithOtp({ phone, options: { channel: "sms" } });
+  status("Email OTP भेजा जा रहा है…");
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { data: { display_name: byId("memberName").value.trim() } }
+  });
   byId("otpSendBtn").disabled = false;
-  if (error) return status("OTP नहीं भेजा जा सका: " + error.message);
+  if (error) return status("Email OTP नहीं भेजा जा सका: " + error.message);
   byId("otpVerifyArea").classList.remove("hidden");
-  status("OTP भेजने का अनुरोध सफल हुआ। SMS आने पर OTP दर्ज करके Verify करें।");
+  status("Email पर OTP भेजने का अनुरोध सफल हुआ। Inbox/Spam में code देखें।");
 }
 async function verifyOtp() {
   const token = byId("otpCode").value.replace(/\D/g, "");
-  if (!activePhone || token.length < 4) return status("कृपया SMS में आया OTP दर्ज करें।");
+  if (!activeEmail || token.length !== 6) return status("कृपया email में आया 6 अंकों का OTP दर्ज करें।");
   byId("verifyOtpBtn").disabled = true;
-  status("OTP जाँचा जा रहा है…");
-  const { data, error } = await supabase.auth.verifyOtp({ phone: activePhone, token, type: "sms" });
+  status("Email OTP जाँचा जा रहा है…");
+  const { data, error } = await supabase.auth.verifyOtp({ email: activeEmail, token, type: "email" });
   byId("verifyOtpBtn").disabled = false;
-  if (error) return status("OTP सत्यापित नहीं हुआ: " + error.message);
+  if (error) return status("Email OTP सत्यापित नहीं हुआ: " + error.message);
   const fullName = byId("memberName").value.trim();
   if (fullName && data.user) {
     const { error: profileError } = await supabase.from("cricket_pro_profiles").upsert({
-      user_id: data.user.id, display_name: fullName, phone: activePhone
+      user_id: data.user.id, display_name: fullName
     });
     if (profileError) status("लॉगिन सफल है, लेकिन प्रोफ़ाइल सेव नहीं हुई: " + profileError.message);
-    else status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
+    else status("Email OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
   } else {
-    status("मोबाइल OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
+    status("Email OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
   }
   await checkAdminAccess();
   await loadWallet();
@@ -208,7 +208,7 @@ document.addEventListener("click", async (event) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
     document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "account"));
-    status("Admin Dashboard खोलने के लिए Admin OTP से लॉगिन जरूरी है।");
+    status("Admin Dashboard खोलने के लिए Admin Email OTP से लॉगिन जरूरी है।");
   }
 }, true);
 
