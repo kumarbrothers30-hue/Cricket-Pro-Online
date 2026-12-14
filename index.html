@@ -1,345 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071b13"><meta name="description" content="Cricket Pro — cricket, football, tournaments and sports community.">
-<title>Cricket Pro | Sports Hub</title>
+<meta name="theme-color" content="#071b13"><title>Cricket Batting Pro</title>
 <style>
-:root{--bg:#071b13;--panel:#10291e;--panel2:#163728;--green:#21c879;--lime:#b6f36b;--muted:#9bb6a6;--line:#244737;--white:#f3fff7;--gold:#f4cf69}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1c5035 0,transparent 32%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 22px}.top{border-bottom:1px solid var(--line);background:#071b13eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:20px;letter-spacing:.3px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--lime));display:grid;place-items:center;color:#092016;font-size:22px}.links{display:flex;gap:8px;flex-wrap:wrap}.menuToggle{display:none;border:1px solid var(--line);background:var(--panel2);color:var(--white);padding:9px 11px;border-radius:10px;font-weight:700}.links button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px}.links button:hover,.links button.active{background:var(--panel2);color:var(--white)}.btn{border:0;border-radius:12px;background:var(--green);color:#052015;font-weight:800;padding:11px 16px}.btn:hover{filter:brightness(1.08)}.btn.alt{background:var(--panel2);color:var(--white);border:1px solid var(--line)}.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.03;letter-spacing:-2px;margin:13px 0}.hero p{color:var(--muted);max-width:610px;font-size:17px}.hero-card{background:linear-gradient(145deg,#1b5237,#10291e 70%);border:1px solid #347451;border-radius:24px;padding:25px;min-height:235px;position:relative;overflow:hidden}.hero-card:after{content:"🏏";position:absolute;font-size:145px;right:10px;bottom:-28px;opacity:.18;transform:rotate(-22deg)}.live{display:inline-flex;align-items:center;gap:7px;color:#ff8c8c;font-weight:800;font-size:12px}.dot{width:7px;height:7px;background:#ff6262;border-radius:50%;box-shadow:0 0 0 5px #ff626222}.score{font-size:32px;font-weight:900;margin:13px 0 0}.muted{color:var(--muted)}.section{padding:26px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:12px}.section h2{font-size:24px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:19px}.card h3{margin:7px 0}.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#1b4c35;color:var(--lime);font-size:11px;font-weight:800}.match{display:flex;justify-content:space-between;gap:12px;align-items:center}.teams{font-weight:800;font-size:17px}.score-sm{font-weight:900;font-size:20px}.rowline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-top:9px}.feature-icon{font-size:25px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.notice{border:1px solid #6d5a26;background:#332b14;color:#f6df9a;padding:12px 15px;border-radius:12px;font-size:13px;margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:10px}.tabs button.active{background:var(--green);color:#052015;border-color:var(--green);font-weight:800}.field{display:grid;gap:6px;margin:12px 0}.field label{color:var(--muted);font-size:13px}.field input,.field select{background:#081d14;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}.stat{font-size:28px;font-weight:900;color:var(--lime)}.footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);font-size:13px}.admin-panel{border:1px solid #3c7654;background:#0d281b;border-radius:18px;padding:20px}.empty{padding:24px;text-align:center;color:var(--muted)}@media(max-width:760px){.menuToggle{display:inline-flex;align-items:center;gap:6px}.links{display:none;position:absolute;top:60px;left:0;right:0;background:#0b2419;border:1px solid var(--line);border-radius:14px;padding:10px;z-index:10;box-shadow:0 12px 30px #0008}.links.open{display:grid;grid-template-columns:1fr 1fr}.links button{text-align:left}.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:1fr}.links{display:none}.nav{height:64px}.hero-card{min-height:190px}.wrap{padding:0 16px}}
+:root{--bg:#071b13;--panel:#10291e;--panel2:#163728;--green:#21c879;--lime:#b6f36b;--muted:#9bb6a6;--line:#244737;--white:#f3fff7;--gold:#f4cf69;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1c5035 0,transparent 32%),var(--bg);color:var(--white);font:15px/1.5 system-ui,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 18px}.top{position:sticky;top:0;z-index:5;background:#071b13ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:950;font-size:20px}.brand span{color:var(--lime)}.links{display:flex;gap:6px;flex-wrap:wrap}.links button,.ghost{border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:10px}.links button.active,.links button:hover{background:var(--panel2);color:var(--white)}.btn{border:0;border-radius:11px;background:var(--green);color:#052015;font-weight:850;padding:11px 15px}.btn.alt{background:var(--panel2);border:1px solid var(--line);color:var(--white)}.btn:disabled{opacity:.55;cursor:wait}.hero{padding:44px 0 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}.eyebrow{color:var(--lime);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:10px 0}.hero p,.muted{color:var(--muted)}.panel,.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:18px}.heroBox{background:linear-gradient(145deg,#1b5237,#10291e);border:1px solid #347451;border-radius:22px;padding:22px;min-height:190px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{padding:20px 0}.section h2{margin:0 0 14px;font-size:24px}.tag{display:inline-block;background:#1b4c35;color:var(--lime);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}.notice{background:#302a15;border:1px solid #6d5a26;color:#f6df9a;border-radius:11px;padding:11px 13px;margin:14px 0;font-size:13px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;background:#081d14;border:1px solid var(--line);color:var(--white);border-radius:10px;padding:11px;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.page{padding:22px 0}.hidden{display:none!important}.stat{font-size:30px;font-weight:950;color:var(--lime)}.rowline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border:0}.small{font-size:12px;color:var(--muted)}.status{margin-top:10px;color:var(--muted);font-size:13px;min-height:20px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);margin-top:35px;font-size:13px}.matchName{font-size:17px;font-weight:850}.pill{border-radius:9px;background:#0b2419;padding:7px 10px;color:var(--lime);font-weight:800}.tableWrap{overflow:auto}.hidden{display:none!important}@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.grid{grid-template-columns:1fr}.nav{padding:10px 0}.links{width:100%;overflow:auto;flex-wrap:nowrap}.links button{white-space:nowrap}.hero h1{font-size:40px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">🏏</div><span>CRICKET <span style="color:var(--lime)">PRO</span></span></div><button class="menuToggle" id="menuToggle" aria-expanded="false" aria-controls="mainLinks">☰ Menu</button><nav class="links" id="mainLinks"><button class="active" data-page="home">Home</button><button data-page="cricket">Cricket</button><button data-page="football">Football</button><button data-page="tournaments">Tournaments</button><button data-page="wallet">Demo Wallet</button><button data-page="quiz">Cricket Quiz</button><button data-page="leaderboard">Leaderboard</button></nav><button class="btn" id="loginBtn">Login / Join</button></div></header>
+<header class="top"><div class="wrap nav"><div class="brand">🏏 CRICKET <span>BATTING PRO</span></div><nav class="links" id="nav"><button class="active" data-page="home">Home</button><button data-page="matches">Live Matches</button><button data-page="wallet">Demo Coins</button><button data-page="accounts">Accounts</button><button data-page="requests">Registrations</button></nav><button class="btn" id="loginOpen">Login / OTP</button></div></header>
 <main class="wrap">
-<div class="notice">DEMO PLATFORM: Scores shown here are sample data. Wallet coins are virtual only. No real-money betting, deposits or withdrawals.</div>
+<div class="notice">DEMO ONLY: Coins का कोई cash value नहीं है। कोई असली पैसे की betting, deposit या withdrawal उपलब्ध नहीं है। Live scores तभी दिखेंगे जब Sportmonks tokens Supabase में configured हों।</div>
 <section id="home" class="page">
-<div class="hero"><div><div class="eyebrow">Your sports. Your community.</div><h1>Play the game.<br><span style="color:var(--lime)">Live the passion.</span></h1><p>Follow cricket and football, discover tournaments, join the sports community and track your demo activity — all in one place.</p><div class="actions"><button class="btn" data-go="cricket">Explore Matches</button><button class="btn alt" data-go="tournaments">Find Tournaments</button></div></div><div class="hero-card"><div class="live"><span class="dot"></span> SAMPLE MATCH CENTRE</div><div class="muted" style="margin-top:16px">INDIA vs AUSTRALIA</div><div class="score">182/4 <span style="font-size:15px;color:var(--muted)"> (18.2 ov)</span></div><div class="muted">India need 29 runs in 10 balls</div><div class="rowline"><span>Demo score only</span><span>🏆 T20</span></div></div></div>
-<div class="section"><div class="section-head"><h2>Explore Cricket Pro</h2><span class="muted">Everything sports, in one place</span></div><div class="grid">
-<div class="card"><div class="feature-icon">🏏</div><h3>Cricket Centre</h3><p class="muted">Match cards, fixtures and score updates.</p><button class="btn alt" data-go="cricket">Open Cricket</button></div>
-<div class="card"><div class="feature-icon">⚽</div><h3>Football Zone</h3><p class="muted">Follow football fixtures and sample scores.</p><button class="btn alt" data-go="football">Open Football</button></div>
-<div class="card"><div class="feature-icon">🏆</div><h3>Tournaments</h3><p class="muted">Register interest in community tournaments.</p><button class="btn alt" data-go="tournaments">Explore</button></div></div></div>
+<div class="hero"><div><div class="eyebrow">Green Sports Hub</div><h1>Cricket <span style="color:var(--lime)">Batting Pro</span></h1><p>Worldwide cricket और football match centre, role-based accounts और सुरक्षित demo coin management — एक ही जगह।</p><div class="actions"><button class="btn" data-go="matches">Live Matches देखें</button><button class="btn alt" data-go="wallet">Demo Wallet खोलें</button></div></div><div class="heroBox"><div class="tag">SECURE ACCOUNT SYSTEM</div><h2 id="welcome">स्वागत है</h2><div class="muted">Admin → Master → Client</div><div class="stat" id="homeBalance">— 🪙</div><div class="small">आपका मौजूदा Demo Coin balance</div></div></div>
+<div class="grid"><div class="card"><div class="eyebrow">Live centre</div><h3>🏏 Cricket</h3><p class="muted">दुनिया के live match updates.</p><button class="btn alt" data-go="matches">Cricket matches</button></div><div class="card"><div class="eyebrow">Live centre</div><h3>⚽ Football</h3><p class="muted">Football live fixtures और scores.</p><button class="btn alt" data-go="matches">Football matches</button></div><div class="card"><div class="eyebrow">Wallet</div><h3>🪙 Demo Coins</h3><p class="muted">Admin Master को और Master अपने Client को coins देता है।</p><button class="btn alt" data-go="wallet">Wallet & history</button></div></div>
 </section>
-<section id="cricket" class="page hidden"><div class="card" style="margin:15px 0"><div class="rowline"><b>Sportmonks Live Cricket</b><button class="btn alt" id="refreshCricket">Refresh</button></div><div id="liveCricket" class="muted">Live score connection तैयार है। API key जुड़ने पर यहाँ असली स्कोर दिखेंगे।</div></div><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Cricket Matches</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid">
-<div class="card"><span class="tag">T20 · DEMO</span><div class="match"><div><div class="teams">🇮🇳 India</div><div class="teams">🇦🇺 Australia</div></div><div class="score-sm">182/4</div></div><div class="rowline"><span>India batting · 18.2 ov</span><span>Live demo</span></div></div>
-<div class="card"><span class="tag">ODI · UPCOMING</span><div class="match"><div><div class="teams">🇿🇦 South Africa</div><div class="teams">🏴 England</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Tomorrow · 2:00 PM</span><span>Fixture sample</span></div></div>
-<div class="card"><span class="tag">TEST · UPCOMING</span><div class="match"><div><div class="teams">🇳🇿 New Zealand</div><div class="teams">🇵🇰 Pakistan</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Friday · 9:30 AM</span><span>Fixture sample</span></div></div></div></section>
-<section id="football" class="page hidden"><div class="card" style="margin:15px 0"><div class="rowline"><b>Sportmonks Live Football</b><button class="btn alt" id="refreshFootball">Refresh</button></div><div id="liveFootball" class="muted">Live score connection तैयार है। API key जुड़ने पर यहाँ असली स्कोर दिखेंगे।</div></div><div class="section-head"><div><div class="eyebrow">Match centre</div><h2>Football Zone</h2></div><span class="tag">SAMPLE FIXTURES</span></div><div class="grid"><div class="card"><span class="tag">DEMO SCORE</span><div class="match"><div><div class="teams">🇪🇸 Real Madrid</div><div class="teams">🏴 Man City</div></div><div class="score-sm">2 - 1</div></div><div class="rowline"><span>72′</span><span>Sample only</span></div></div><div class="card"><span class="tag">UPCOMING</span><div class="match"><div><div class="teams">🇩🇪 Bayern</div><div class="teams">🇫🇷 PSG</div></div><div class="score-sm">—</div></div><div class="rowline"><span>Saturday · 8:00 PM</span><span>Fixture sample</span></div></div></div></section>
-<section id="tournaments" class="page hidden"><div class="section-head"><div><div class="eyebrow">Join the community</div><h2>Match & Tournament Booking</h2></div></div><div class="grid"><div class="card"><span class="feature-icon">🏆</span><h3>Local T20 Cup</h3><p class="muted">Community cricket tournament · Team registration interest.</p><button class="btn" data-book="Local T20 Cup">Register Interest</button></div><div class="card"><span class="feature-icon">🏏</span><h3>Weekend Friendly</h3><p class="muted">Friendly match booking · Player registration interest.</p><button class="btn" data-book="Weekend Friendly">Register Interest</button></div><div class="card"><h3>Booking request</h3><div class="field"><label>Your name</label><input id="bookName" placeholder="Enter name"></div><div class="field"><label>Mobile number</label><input id="bookPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric"></div><div class="field"><label>City</label><input id="bookCity" placeholder="Your city" maxlength="100"></div><div class="field"><label>Details (optional)</label><input id="bookDetails" placeholder="Team / player details" maxlength="1000"></div><div class="field"><label>Event</label><select id="bookEvent"><option>Local T20 Cup</option><option>Weekend Friendly</option></select></div><button class="btn" id="submitBooking">Submit request</button><p class="muted" id="bookMsg">Booking interest is sent securely to Cricket Pro. Only the last 4 mobile digits are stored.</p></div></div><div class="card" style="margin-top:15px"><h3>Team / Player Registration</h3><p class="muted">Cricket match या tournament के लिए अपनी registration details भेजें।</p><div class="grid"><div class="field"><label>Registration type</label><select id="regType"><option>Team Registration</option><option>Player Registration</option></select></div><div class="field"><label>Event name</label><input id="regEvent" maxlength="120" placeholder="Tournament / match name"></div><div class="field"><label>Team name</label><input id="regTeam" maxlength="120" placeholder="Team name"></div><div class="field"><label>Captain / Player name</label><input id="regCaptain" maxlength="120" placeholder="Full name"></div><div class="field"><label>Mobile number</label><input id="regPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div><div class="field"><label>City</label><input id="regCity" maxlength="100" placeholder="Your city"></div><div class="field"><label>Number of players</label><select id="regPlayers"><option value="1">1</option><option value="2-5">2-5</option><option value="6-10">6-10</option><option value="11-15">11-15</option><option value="16-20">16-20</option></select></div><div class="field"><label>Preferred date (optional)</label><input id="regDate" type="date"></div></div><div class="field"><label>Additional details (optional)</label><input id="regDetails" maxlength="1000" placeholder="Any details"></div><button class="btn" id="submitRegistration">Submit registration</button><p class="muted" id="regMsg" role="status">Your details are sent to the Cricket Pro admin for review.</p></div><div id="bookingList" class="card" style="margin-top:15px"><h3>My booking requests</h3><div id="bookings" class="muted">Your requests will be confirmed by the Cricket Pro team.</div></div></section>
-<section id="wallet" class="page hidden"><div class="section-head"><div><div class="eyebrow">Practice only</div><h2>Virtual Coin Wallet</h2></div><span class="tag">NO REAL MONEY</span></div><div class="grid"><div class="card"><div class="muted">Demo coin balance</div><div class="stat" id="balance">Login required</div><p class="muted">Virtual coins are saved securely to your Cricket Pro account. No cash value.</p><button class="btn" id="claimCoins">Claim 100 demo coins</button><p id="walletStatus" class="muted" role="status">Login with email OTP to load your demo wallet.</p></div><div class="card"><h3>Demo activity</h3><p class="muted">Use virtual coins only for non-cash product demonstrations.</p><div class="notice">Real deposits, withdrawals and wagering are not enabled.</div></div></div></section>
-<section id="quiz" class="page hidden"><div class="section-head"><div><div class="eyebrow">Safe community activity</div><h2>Cricket Basics Quiz</h2></div><span class="tag">5 QUESTIONS · DEMO POINTS</span></div><div class="notice">एक दिन में एक प्रयास। सही उत्तर पर 10 points मिलेंगे। Points का कोई cash value नहीं है।</div><form id="cricketQuizForm" class="card"><div class="field"><label>1. एक सामान्य ODI पारी में प्रत्येक टीम को कितने ओवर मिलते हैं?</label><label><input type="radio" name="q1" value="a" required> 20</label><label><input type="radio" name="q1" value="b"> 50</label><label><input type="radio" name="q1" value="c"> 90</label></div><div class="field"><label>2. क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?</label><label><input type="radio" name="q2" value="a" required> 5</label><label><input type="radio" name="q2" value="b"> 6</label><label><input type="radio" name="q2" value="c"> 8</label></div><div class="field"><label>3. LBW का पूरा नाम क्या है?</label><label><input type="radio" name="q3" value="a" required> Leg Before Wicket</label><label><input type="radio" name="q3" value="b"> Long Ball Wide</label><label><input type="radio" name="q3" value="c"> Left Behind Wicket</label></div><div class="field"><label>4. विकेट के पीछे खड़ा खिलाड़ी कौन होता है?</label><label><input type="radio" name="q4" value="a" required> Bowler</label><label><input type="radio" name="q4" value="b"> Wicketkeeper</label><label><input type="radio" name="q4" value="c"> Umpire</label></div><div class="field"><label>5. क्रिकेट पिच की लंबाई कितनी होती है?</label><label><input type="radio" name="q5" value="a" required> 20 yards</label><label><input type="radio" name="q5" value="b"> 24 yards</label><label><input type="radio" name="q5" value="c"> 22 yards</label></div><button class="btn" id="submitQuiz" type="submit">Submit Quiz</button><p id="quizStatus" class="muted" role="status" aria-live="polite">पहले email OTP से login करें।</p></form></section>
-<section id="leaderboard" class="page hidden"><div class="section-head"><div><div class="eyebrow">Community activity</div><h2>Leaderboard</h2></div><span class="tag">DATABASE RANKINGS</span></div><div class="card"><div class="tabs"><button class="active" data-period="weekly">Weekly</button><button data-period="monthly">Monthly</button><button data-period="all_time">All time</button></div><div id="leaderboardRows" class="muted">Sign in to load real quiz rankings.</div></div></section>
-<section id="admin" class="page hidden"><div class="section-head"><div><div class="eyebrow">Management</div><h2>Admin Dashboard</h2></div><span class="tag">ADMIN ONLY</span></div><div class="notice" id="adminStatus">Admin access की जाँच हो रही है।</div><div class="card"><h3>Booking & Interest Requests</h3><div id="adminRequestList" class="muted">Admin Email OTP से लॉगिन करने के बाद requests दिखाई देंगी।</div></div><div class="card" style="margin-top:15px"><h3>Registrations</h3><div id="adminRegistrationList" class="muted">Registration records यहाँ दिखेंगे।</div></div></section>
-<section id="account" class="page hidden"><div class="section-head"><div><div class="eyebrow">Secure member access</div><h2>Join Cricket Pro</h2></div></div><div class="card" style="max-width:520px"><p class="muted">अपने ईमेल पते पर 6 अंकों का OTP मँगाएँ। Admin के लिए भी यही सुरक्षित Email OTP login है। OTP सत्यापित होने पर Admin अधिकार database से जाँचे जाएँगे।</p><div class="field"><label>Your name</label><input id="memberName" placeholder="Full name" autocomplete="name"></div><div class="field"><label>Email address</label><input id="memberEmail" type="email" placeholder="name@example.com" autocomplete="email"></div><button class="btn" id="otpSendBtn">Send Email OTP</button><div id="otpVerifyArea" class="hidden"><div class="field"><label>Email OTP</label><input id="otpCode" inputmode="numeric" maxlength="8" placeholder="Enter 6-digit code" autocomplete="one-time-code"></div><button class="btn" id="verifyOtpBtn">Verify Email OTP</button><button class="ghost" id="resendOtpBtn" type="button">Resend OTP</button></div><p id="accountStatus" class="muted" role="status" aria-live="polite">Email verification is ready after email template setup.</p></div></section>
+<section id="matches" class="page hidden"><h2>🌍 Worldwide Live Matches</h2><div class="grid"><div class="card"><div class="rowline"><b>🏏 Cricket</b><button class="btn alt" id="refreshCricket">Refresh</button></div><div id="cricketLive" class="status">Live data जाँची जा रही है…</div></div><div class="card"><div class="rowline"><b>⚽ Football</b><button class="btn alt" id="refreshFootball">Refresh</button></div><div id="footballLive" class="status">Live data जाँची जा रही है…</div></div><div class="card"><b>जानकारी</b><p class="muted">यहाँ provider से मिला live data दिखेगा। Sample score को live बताकर नहीं दिखाया जाएगा।</p><span class="tag">NO REAL-MONEY BETTING</span></div></div></section>
+<section id="wallet" class="page hidden"><h2>🪙 Demo Coin Wallet</h2><div class="grid"><div class="card"><div class="small">मौजूदा balance</div><div class="stat" id="balance">Login required</div><div class="status" id="walletStatus">पहले ID और Gmail OTP से login करें।</div></div><div class="card"><b>Coin transfer</b><div class="field"><label>जिस account को coins देने हैं उसका Login ID</label><input id="recipientId" placeholder="CPMASTER001 / CPCLIENT001"></div><div class="field"><label>Coins की संख्या</label><input id="coinAmount" type="number" min="1" step="1" placeholder="जैसे 100"></div><div class="field"><label>नोट (वैकल्पिक)</label><input id="coinMemo" maxlength="120" placeholder="Demo coin credit"></div><button class="btn" id="transferBtn">Demo Coins भेजें</button><div id="transferStatus" class="status"></div></div><div class="card"><b>Transfer नियम</b><p class="muted">Main Admin Master को coins जारी करता है। Master केवल अपने Client को अपने balance से coins देता है। नए account का balance 0 से शुरू होता है।</p></div></div><div class="card section"><h3>Transaction History</h3><div id="ledger" class="status">Login के बाद history दिखेगी।</div></div></section>
+<section id="accounts" class="page hidden"><h2>👥 Account Management</h2><div class="grid"><div class="card"><b>नया account बनाएँ</b><div class="field"><label>पूरा नाम</label><input id="newName" placeholder="नाम"></div><div class="field"><label>Registered Gmail</label><input id="newEmail" type="email" placeholder="name@gmail.com"></div><div class="field"><label>Account role</label><select id="newRole"><option value="master">Master</option><option value="client">Client</option></select></div><button class="btn" id="createAccountBtn">Account बनाएँ</button><div id="createStatus" class="status"></div></div><div class="card"><b>आपका अधिकार</b><div id="roleInfo" class="muted">Login required</div></div><div class="card"><b>सुरक्षा</b><p class="muted">Account केवल Admin या संबंधित Master बना सकता है। Client account नहीं बना सकता। हर नया account 0 Demo Coins से शुरू होगा।</p></div></div><div class="card section"><h3>Accounts & balances</h3><div id="accountRows" class="status">Login के बाद account list दिखेगी।</div></div></section>
+<section id="requests" class="page hidden"><h2>📋 Registration Request</h2><div class="grid"><div class="card"><b>Cricket / Tournament Registration</b><div class="field"><label>नाम / Team name</label><input id="regName" maxlength="100"></div><div class="field"><label>Mobile number</label><input id="regPhone" maxlength="10" inputmode="numeric"></div><div class="field"><label>City</label><input id="regCity" maxlength="100"></div><div class="field"><label>Request type</label><select id="regType"><option>Cricket Match</option><option>Cricket Tournament</option><option>Football Match</option></select></div><div class="field"><label>Details</label><input id="regDetails" maxlength="1000"></div><button class="btn" id="submitReg">Request भेजें</button><div id="regStatus" class="status"></div></div><div class="card"><b>Admin review</b><p class="muted">Admin login के बाद pending requests को review कर सकता है। यहाँ कोई payment या cash transaction नहीं होता।</p><div id="adminRequests" class="status">Admin access required.</div></div><div class="card"><b>Current session</b><div id="sessionInfo" class="muted">अभी login नहीं है।</div><button class="btn alt" id="logoutBtn">Logout</button></div></div></section>
+<section id="login" class="page hidden"><h2>🔐 Secure Email OTP Login</h2><div class="card" style="max-width:520px"><p class="muted">अपने मौजूदा account का Login ID और उसी account में registered Gmail डालें। नया account यहाँ अपने-आप नहीं बनेगा।</p><div class="field"><label>Login ID</label><input id="loginId" placeholder="CPADMIN01" autocomplete="username"></div><div class="field"><label>Registered Gmail</label><input id="loginEmail" type="email" placeholder="registered@gmail.com" autocomplete="email"></div><button class="btn" id="sendOtpBtn">Gmail OTP भेजें</button><div id="otpArea" class="hidden"><div class="field"><label>6 अंकों का OTP</label><input id="otpCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><button class="btn" id="verifyOtpBtn">OTP Verify करके Login करें</button><button class="ghost" id="resendOtpBtn">OTP दोबारा भेजें</button></div><div class="status" id="loginStatus" role="status" aria-live="polite">पहले से registered account ही login कर सकता है।</div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><b>CRICKET PRO</b> · Green Sports Community<br>Demo website. Sample scores and local demo data only. Live data, email OTP delivery, database sync and production admin security require service configuration.<div style="margin-top:10px"><button class="ghost" data-go="admin">Admin preview</button></div></div></footer>
-<script>
-const pages=[...document.querySelectorAll('.page')];function go(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')refreshAdmin();if(id==='cricket')loadLiveScores("cricket");if(id==='football')loadLiveScores("football")}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{go(b.dataset.page);closeMenu()});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));const menu=document.getElementById('mainLinks'),menuBtn=document.getElementById('menuToggle');function closeMenu(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}menuBtn.onclick=()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))};document.getElementById('loginBtn').onclick=()=>go('account');
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.getElementById('bookEvent').value=b.dataset.book;document.getElementById('bookName').focus()});
-function renderBookings(){document.getElementById('bookings').textContent='Your submitted requests will appear here after the database connection is active.'}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('submitBooking').onclick=()=>{document.getElementById('bookMsg').textContent='Connecting to database…'};
-function refreshWallet(){document.getElementById('balance').textContent='Login required'}function refreshAdmin(){renderBookings()}
-renderBookings();refreshWallet();
-</script>
-
+<footer class="footer"><div class="wrap"><b>CRICKET BATTING PRO</b> · Green Sports Hub<br>Demo coins only. No cash value, deposits, withdrawals or real-money wagering.</div></footer>
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const supabase = createClient(
-  "https://awtlytovpgoczexpajrp.supabase.co",
-  "sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_"
-);
-const byId = (id) => document.getElementById(id);
-let activeEmail = "";
-let leaderboardPeriod = "weekly";
-async function loadLeaderboard(period = leaderboardPeriod) {
-  leaderboardPeriod = period;
-  const target = byId("leaderboardRows");
-  if (!target) return;
-  target.textContent = "Leaderboard लोड हो रहा है…";
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) { target.textContent = "वास्तविक quiz rankings देखने के लिए पहले email OTP से login करें।"; return; }
-  const { data, error } = await supabase.rpc("get_cricket_pro_leaderboard", { p_period: period, p_limit: 50 });
-  if (error) { target.textContent = "Leaderboard लोड नहीं हुआ: " + error.message; return; }
-  target.innerHTML = data.length ? data.map(row =>
-    '<div class="rowline" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>' +
-    escapeHtml(row.position) + '. ' + escapeHtml(row.player_name) + '</b><br><small>' +
-    escapeHtml(row.quizzes) + ' quizzes</small></span><b>' + escapeHtml(row.points) + ' pts</b></div>'
-  ).join('') : "अभी कोई quiz ranking उपलब्ध नहीं है।";
-}
-document.querySelectorAll("[data-period]").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll("[data-period]").forEach(item => item.classList.toggle("active", item === button));
-  loadLeaderboard(button.dataset.period);
-}));
-async function loadWallet() {
-  const balanceEl = byId("balance"), statusEl = byId("walletStatus");
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) { balanceEl.textContent = "Login required"; statusEl.textContent = "Demo wallet के लिए email OTP से login करें।"; return; }
-  const { data, error } = await supabase.from("cricket_pro_demo_wallets").select("balance").maybeSingle();
-  if (error) { balanceEl.textContent = "Unavailable"; statusEl.textContent = "Wallet लोड नहीं हुआ: " + error.message; return; }
-  if (!data) { balanceEl.textContent = "1,000"; statusEl.textContent = "पहली बार Claim करने पर आपका सुरक्षित demo wallet बन जाएगा।"; return; }
-  balanceEl.textContent = Number(data.balance).toLocaleString("en-IN");
-  statusEl.textContent = "आपका demo balance सुरक्षित रूप से सेव है।";
-}
-byId("claimCoins").addEventListener("click", async () => {
-  const button = byId("claimCoins"), statusEl = byId("walletStatus");
-  button.disabled = true; statusEl.textContent = "Demo coins अपडेट हो रहे हैं…";
-  const { data, error } = await supabase.rpc("claim_cricket_pro_demo_coins");
-  button.disabled = false;
-  if (error) { statusEl.textContent = "पहले email OTP से login करें। " + error.message; return; }
-  byId("balance").textContent = Number(data.balance).toLocaleString("en-IN");
-  statusEl.textContent = data.claimed ? "100 demo coins जुड़ गए।" : "आज के demo coins पहले ही claim हो चुके हैं।";
-});
-
-const status = (message) => { byId("accountStatus").textContent = message; };
-const normalizedEmail = () => byId("memberEmail").value.trim().toLowerCase();
-async function sendOtp() {
-  const email = normalizedEmail();
-  if (!byId("memberName").value.trim()) return status("कृपया अपना नाम लिखें।");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return status("कृपया सही email address लिखें।");
-  activeEmail = email;
-  byId("otpSendBtn").disabled = true;
-  status("Email OTP भेजा जा रहा है…");
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { data: { display_name: byId("memberName").value.trim() } }
-  });
-  byId("otpSendBtn").disabled = false;
-  if (error) return status("Email OTP नहीं भेजा जा सका: " + error.message);
-  byId("otpVerifyArea").classList.remove("hidden");
-  status("Email पर OTP भेजने का अनुरोध सफल हुआ। Inbox/Spam में code देखें।");
-}
-async function verifyOtp() {
-  const token = byId("otpCode").value.replace(/\D/g, "");
-  if (!activeEmail || token.length !== 6) return status("कृपया email में आया 6 अंकों का OTP दर्ज करें।");
-  byId("verifyOtpBtn").disabled = true;
-  status("Email OTP जाँचा जा रहा है…");
-  const { data, error } = await supabase.auth.verifyOtp({ email: activeEmail, token, type: "email" });
-  byId("verifyOtpBtn").disabled = false;
-  if (error) return status("Email OTP सत्यापित नहीं हुआ: " + error.message);
-  const fullName = byId("memberName").value.trim();
-  if (fullName && data.user) {
-    const { error: profileError } = await supabase.from("cricket_pro_profiles").upsert({
-      user_id: data.user.id, display_name: fullName
-    });
-    if (profileError) status("लॉगिन सफल है, लेकिन प्रोफ़ाइल सेव नहीं हुई: " + profileError.message);
-    else status("Email OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
-  } else {
-    status("Email OTP सत्यापित। आपका सुरक्षित अकाउंट लॉगिन हो गया।");
-  }
-  const isAdmin = await checkAdminAccess();
-  await loadWallet();
-  await loadLeaderboard("weekly");
-  byId("otpVerifyArea").classList.add("hidden");
-  if (isAdmin) {
-    status("Admin access verified. आपका Admin Dashboard खुल रहा है…");
-    go("admin");
-  }
-}
-byId("otpSendBtn").addEventListener("click", sendOtp);
-byId("resendOtpBtn").addEventListener("click", sendOtp);
-byId("verifyOtpBtn").addEventListener("click", verifyOtp);
-async function checkAdminAccess() {
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) return false;
-  const { data, error } = await supabase.rpc("is_cricket_pro_admin");
-  const adminLink = document.querySelector('[data-go="admin"]');
-  if (error || data !== true) {
-    if (adminLink) adminLink.classList.add("hidden");
-    return false;
-  }
-  if (adminLink) adminLink.classList.remove("hidden");
-  byId("adminStatus").textContent = "Admin access verified. Recent requests:";
-  const { data: rows, error: rowsError } = await supabase.from("cricket_pro_interest_requests")
-    .select("id, player_team_name, mobile_last4, registration_type, city, details, status, created_at")
-    .order("created_at", { ascending: false }).limit(100);
-  if (rowsError) {
-    byId("adminRequestList").textContent = "Requests load नहीं हो सकीं: " + rowsError.message;
-    return true;
-  }
-  byId("adminRequestList").innerHTML = rows.length ? rows.map(row =>
-    '<div class="card" style="margin:8px 0;padding:12px"><div class="rowline"><span><b>' + escapeHtml(row.player_team_name) + '</b> · ' +
-    escapeHtml(row.registration_type) + ' · ' + escapeHtml(row.city || 'City not given') +
-    '<br><small>Mobile ending ' + escapeHtml(row.mobile_last4) + ' · Submitted ' +
-    escapeHtml(new Date(row.created_at).toLocaleDateString('en-IN')) + '</small></span><b>' + escapeHtml(row.status) + '</b></div>' +
-    '<div class="actions"><select data-status-select="interest" data-id="' + escapeHtml(row.id) + '"><option value="Pending"' + (row.status === 'Pending' ? ' selected' : '') + '>Pending</option><option value="Approved"' + (row.status === 'Approved' ? ' selected' : '') + '>Approved</option><option value="Rejected"' + (row.status === 'Rejected' ? ' selected' : '') + '>Rejected</option></select><button class="btn alt" data-status-save="interest" data-id="' + escapeHtml(row.id) + '">Update status</button></div></div>'
-  ).join('') : "अभी कोई request नहीं है।";
-  const { data: registrations, error: registrationError } = await supabase.from("cricket_pro_registrations")
-    .select("id, registration_type, event_name, team_name, captain_name, mobile_number, city, number_of_players, preferred_date, status, created_at")
-    .order("created_at", { ascending: false }).limit(100);
-  if (registrationError) {
-    byId("adminRegistrationList").textContent = "Registrations load नहीं हो सकीं: " + registrationError.message;
-  } else {
-    byId("adminRegistrationList").innerHTML = registrations.length ? registrations.map(row =>
-      '<div class="card" style="margin:8px 0;padding:12px"><div class="rowline"><span><b>' + escapeHtml(row.team_name || row.captain_name || 'Registration') + '</b> · ' +
-      escapeHtml(row.event_name || row.registration_type || '') + ' · ' + escapeHtml(row.city || '') +
-      '<br><small>Captain: ' + escapeHtml(row.captain_name || '') + ' · Mobile: ' + escapeHtml(row.mobile_number || '') +
-      ' · ' + escapeHtml(row.number_of_players || '') + ' players · ' + escapeHtml(row.preferred_date || 'Date not set') +
-      '</small></span><b>' + escapeHtml(row.status) + '</b></div>' +
-      '<div class="actions"><select data-status-select="registration" data-id="' + escapeHtml(row.id) + '"><option value="Pending"' + (row.status === 'Pending' ? ' selected' : '') + '>Pending</option><option value="Approved"' + (row.status === 'Approved' ? ' selected' : '') + '>Approved</option><option value="Rejected"' + (row.status === 'Rejected' ? ' selected' : '') + '>Rejected</option></select><button class="btn alt" data-status-save="registration" data-id="' + escapeHtml(row.id) + '">Update status</button></div></div>'
-    ).join('') : "अभी कोई registration record नहीं है।";
-  }
-  return true;
-}
-byId("admin").addEventListener("click", async (event) => {
-  const button = event.target.closest("[data-status-save]");
-  if (!button) return;
-  const kind = button.dataset.statusSave;
-  const table = kind === "interest" ? "cricket_pro_interest_requests" : "cricket_pro_registrations";
-  const select = byId("admin").querySelector('[data-status-select="' + kind + '"][data-id="' + button.dataset.id + '"]');
-  if (!select) return;
-  const desiredStatus = select.value;
-  if (!(await checkAdminAccess())) return;
-  button.disabled = true;
-  const { error } = await supabase.from(table).update({ status: desiredStatus }).eq("id", button.dataset.id);
-  button.disabled = false;
-  if (error) {
-    byId("adminStatus").textContent = "Status update नहीं हुआ: " + error.message;
-    return;
-  }
-  byId("adminStatus").textContent = "Status update हो गया।";
-  await checkAdminAccess();
-});
-document.addEventListener("click", async (event) => {
-  const link = event.target.closest('[data-go="admin"]');
-  if (!link) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if (await checkAdminAccess()) {
-    document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "admin"));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else {
-    document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== "account"));
-    status("Admin Dashboard खोलने के लिए Admin Email OTP से लॉगिन जरूरी है।");
-  }
-}, true);
-
-const liveUrl = "https://awtlytovpgoczexpajrp.supabase.co/functions/v1/sports-live";
-const liveKey = "sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_";
-function liveName(item, sport) {
-  if (sport === "cricket") return [item.localteam?.name || item.localteam_name || "Team 1", item.visitorteam?.name || item.visitorteam_name || "Team 2"].join(" vs ");
-  if (item.name) return item.name;
-  const parts = item.participants || [];
-  return parts.map(p => p.name).join(" vs ") || "Match";
-}
-async function loadLiveScores(sport) {
-  const target = byId(sport === "cricket" ? "liveCricket" : "liveFootball");
-  if (!target) return;
-  target.textContent = "Sportmonks से live scores लोड हो रहे हैं…";
-  try {
-    const response = await fetch(liveUrl + "?sport=" + sport, { headers: { apikey: liveKey, Authorization: "Bearer " + liveKey } });
-    const payload = await response.json();
-    if (!response.ok) {
-      target.textContent = payload.message || (payload.error === "SPORTMONKS_NOT_CONFIGURED" ? "Sportmonks API token अभी Supabase में सेट नहीं है। Sample scores नीचे बने रहेंगे।" : "Live scores अभी उपलब्ध नहीं हैं।");
-      return;
-    }
-    const data = payload.result?.data || [];
-    if (!data.length) { target.textContent = "इस समय कोई live match provider से नहीं मिला।"; return; }
-    target.innerHTML = data.slice(0, 10).map(item => {
-      const score = sport === "cricket"
-        ? (item.runs?.[0]?.score || item.scoreboards?.map(s => s.total || s.score).filter(Boolean).join(" · ") || "Score update")
-        : ((item.scores || []).map(s => s.score?.goals ?? s.goals ?? "").filter(v => v !== "").join(" - ") || "Score update");
-      const state = item.state?.name || item.status || item.note || "Live";
-      return '<div class="rowline" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>' + escapeHtml(liveName(item,sport)) + '</b><br><small>' + escapeHtml(state) + '</small></span><b>' + escapeHtml(score) + '</b></div>';
-    }).join("");
-  } catch {
-    target.textContent = "Live score connection नहीं हो पाया। Sample scores दिखाए जा रहे हैं।";
-  }
-}
-byId("refreshCricket")?.addEventListener("click", () => loadLiveScores("cricket"));
-byId("refreshFootball")?.addEventListener("click", () => loadLiveScores("football"));
-
-byId("submitRegistration").addEventListener("click", async () => {
-  const registration_type = byId("regType").value;
-  const event_name = byId("regEvent").value.trim();
-  const team_name = byId("regTeam").value.trim();
-  const captain_name = byId("regCaptain").value.trim();
-  const mobile_number = byId("regPhone").value.replace(/\D/g, "");
-  const city = byId("regCity").value.trim();
-  const number_of_players = byId("regPlayers").value;
-  const preferred_date = byId("regDate").value || null;
-  const additional_details = byId("regDetails").value.trim();
-  const msg = byId("regMsg");
-  if (!event_name || !team_name || !captain_name || !/^\d{10}$/.test(mobile_number) || !city) {
-    msg.textContent = "कृपया Event, Team, नाम, सही 10 अंकों का मोबाइल और City भरें।";
-    return;
-  }
-  const button = byId("submitRegistration");
-  button.disabled = true; msg.textContent = "Registration भेजी जा रही है…";
-  const { error } = await supabase.from("cricket_pro_registrations").insert({
-    registration_type, event_name, team_name, captain_name, mobile_number,
-    city, number_of_players, preferred_date, additional_details, status: "Pending"
-  });
-  button.disabled = false;
-  if (error) { msg.textContent = "Registration सेव नहीं हुई: " + error.message; return; }
-  msg.textContent = "Registration request सफलतापूर्वक भेज दी गई है। Admin इसकी समीक्षा करेगा।";
-  ["regEvent","regTeam","regCaptain","regPhone","regCity","regDate","regDetails"].forEach(id => byId(id).value = "");
-});
-byId("submitBooking").onclick = async () => {
-  const name = byId("bookName").value.trim();
-  const phone = byId("bookPhone").value.replace(/\D/g, "");
-  const eventName = byId("bookEvent").value;
-  const city = byId("bookCity").value.trim();
-  const details = byId("bookDetails").value.trim();
-  if (!name || !/^\d{10}$/.test(phone)) {
-    byId("bookMsg").textContent = "कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।";
-    return;
-  }
-  byId("submitBooking").disabled = true;
-  byId("bookMsg").textContent = "Request भेजी जा रही है…";
-  const { error } = await supabase.from("cricket_pro_interest_requests").insert({
-    player_team_name: name, mobile_last4: phone.slice(-4),
-    registration_type: eventName === "Local T20 Cup" ? "Cricket Tournament" : "Cricket Match",
-    city, details, status: "Pending"
-  });
-  byId("submitBooking").disabled = false;
-  if (error) {
-    byId("bookMsg").textContent = "Request सेव नहीं हुई: " + error.message;
-    return;
-  }
-  byId("bookMsg").textContent = "आपकी request Cricket Pro को भेज दी गई है। मोबाइल के केवल आखिरी 4 अंक सुरक्षित रखे गए हैं।";
-  byId("bookName").value = "";
-  byId("bookPhone").value = "";
-  byId("bookCity").value = "";
-  byId("bookDetails").value = "";
-  byId("bookings").textContent = "Request successfully submitted.";
-};
-byId("cricketQuizForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const answers = {};
-  for (const key of ["q1","q2","q3","q4","q5"]) {
-    const choice = form.querySelector('input[name="' + key + '"]:checked');
-    if (!choice) { byId("quizStatus").textContent = "कृपया सभी 5 सवालों के जवाब दें।"; return; }
-    answers[key] = choice.value;
-  }
-  const button = byId("submitQuiz");
-  button.disabled = true;
-  byId("quizStatus").textContent = "आपका quiz जमा हो रहा है…";
-  const { data, error } = await supabase.rpc("submit_cricket_pro_quiz", { p_answers: answers });
-  button.disabled = false;
-  if (error) {
-    byId("quizStatus").textContent = error.message.includes("already attempted today")
-      ? "आप आज का quiz पहले ही दे चुके हैं। कल फिर प्रयास करें।"
-      : "Quiz जमा नहीं हुआ: " + error.message;
-    return;
-  }
-  byId("quizStatus").textContent = "आपका स्कोर: " + data.score + "/5 · " + data.points + " points." +
-    (data.certificate_eligible ? " शानदार! आप demo certificate के लिए eligible हैं।" : " अगले quiz में बेहतर प्रयास करें।");
-  form.querySelectorAll("input").forEach(input => input.disabled = true);
-  button.textContent = "आज का प्रयास पूरा";
-  await loadLeaderboard("weekly");
-});
-supabase.auth.getSession().then(({ data }) => {
-  if (data.session) {
-    status("आप Cricket Pro में लॉगिन हैं।");
-    checkAdminAccess();
-  }
-  loadWallet();
-  loadLeaderboard("weekly");
-});
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+const URL="https://awtlytovpgoczexpajrp.supabase.co";
+const KEY="sb_publishable_rmBl_TYLYVHnAS4dz1N62Q_eoAnzei_";
+const supabase=createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let loginEmail="",loginId="",currentAccount=null;
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="matches"){loadLive("cricket");loadLive("football")}if(id==="wallet")loadWallet();if(id==="accounts")loadAccounts();if(id==="requests")loadAdminRequests()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>show(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$("loginOpen").onclick=()=>show("login");
+function msg(id,text){$(id).textContent=text}
+async function preflight(id,email,role){const fn=role==="admin"?"cbp-admin-auth":"cbp-account-manager";const body=role==="admin"?{action:"check_admin_login",login_id:id,email}:{action:"check_member_login",login_id:id,email};const {data,error}=await supabase.functions.invoke(fn,{body});if(error)throw new Error(error.message);return !!data?.allowed}
+async function sendOtp(){loginId=$("loginId").value.trim().toUpperCase();loginEmail=$("loginEmail").value.trim().toLowerCase();if(!/^CP[A-Z0-9]{3,24}$/.test(loginId)||!/^\S+@gmail\.com$/i.test(loginEmail)){msg("loginStatus","सही Login ID और registered Gmail दर्ज करें।");return}
+$("sendOtpBtn").disabled=true;msg("loginStatus","Account details verify हो रही हैं…");
+try{let role=loginId==="CPADMIN01"?"admin":"member";let allowed=await preflight(loginId,loginEmail,role);if(!allowed){msg("loginStatus","यह Login ID और Gmail मेल नहीं खाते, या account मौजूद नहीं है।");return}
+msg("loginStatus","Gmail पर OTP भेजने का अनुरोध किया जा रहा है…");const {error}=await supabase.auth.signInWithOtp({email:loginEmail,options:{shouldCreateUser:false}});if(error)throw error;$("otpArea").classList.remove("hidden");msg("loginStatus","OTP भेजने का अनुरोध सफल हुआ। Gmail Inbox/Spam में 6 अंकों का code देखें।")}
+catch(e){msg("loginStatus","OTP request असफल: "+e.message)}finally{$("sendOtpBtn").disabled=false}}
+async function verifyOtp(){const token=$("otpCode").value.replace(/\D/g,"");if(token.length!==6){msg("loginStatus","6 अंकों का OTP दर्ज करें।");return}$("verifyOtpBtn").disabled=true;msg("loginStatus","OTP verify हो रहा है…");try{const {data,error}=await supabase.auth.verifyOtp({email:loginEmail,token,type:"email"});if(error)throw error;const {data:account,error:accountError}=await supabase.from("cbp_accounts").select("user_id,login_id,role,display_name,parent_user_id").eq("user_id",data.user.id).eq("login_id",loginId).maybeSingle();if(accountError||!account){await supabase.auth.signOut();throw new Error("OTP सही है, लेकिन यह Login ID इस account से जुड़ी नहीं है।")}currentAccount=account;msg("loginStatus","Gmail OTP सत्यापित। Login सफल।");$("otpArea").classList.add("hidden");$("welcome").textContent=account.display_name||account.login_id;$("roleInfo").textContent="आपका role: "+account.role.toUpperCase()+" · ID: "+account.login_id;$("sessionInfo").textContent=account.display_name+" · "+account.role.toUpperCase()+" · "+account.login_id;await loadWallet();await loadAccounts();await loadAdminRequests();show("home")}catch(e){msg("loginStatus","Login नहीं हुआ: "+e.message)}finally{$("verifyOtpBtn").disabled=false}}
+$("sendOtpBtn").onclick=sendOtp;$("resendOtpBtn").onclick=sendOtp;$("verifyOtpBtn").onclick=verifyOtp;
+async function ensureAccount(){if(currentAccount)return currentAccount;const {data}=await supabase.auth.getSession();if(!data.session)throw new Error("पहले Email OTP से login करें।");const {data:row,error}=await supabase.from("cbp_accounts").select("user_id,login_id,role,display_name,parent_user_id").eq("user_id",data.session.user.id).maybeSingle();if(error||!row)throw new Error("Account role नहीं मिला।");currentAccount=row;return row}
+async function loadWallet(){try{const a=await ensureAccount();const {data,error}=await supabase.from("cbp_wallets").select("demo_balance").eq("user_id",a.user_id).maybeSingle();if(error)throw error;const bal=Number(data?.demo_balance??0);$("balance").textContent=bal.toLocaleString("en-IN")+" 🪙";$("homeBalance").textContent=bal.toLocaleString("en-IN")+" 🪙";$("walletStatus").textContent="Account: "+a.login_id+" · "+a.role.toUpperCase();await loadLedger()}catch(e){$("balance").textContent="Login required";$("homeBalance").textContent="— 🪙";msg("walletStatus",e.message)}}
+async function loadLedger(){const {data,error}=await supabase.from("cbp_wallet_ledger").select("user_id,amount,entry_type,memo,created_at").order("created_at",{ascending:false}).limit(50);if(error){msg("ledger","History load नहीं हुई: "+error.message);return}if(!data?.length){msg("ledger","अभी कोई transaction नहीं है।");return}$("ledger").innerHTML=data.map(x=>'<div class="rowline"><span>'+safe(x.entry_type)+'<br><span class="small">'+safe(x.memo||"")+' · '+new Date(x.created_at).toLocaleString("en-IN")+'</span></span><b>'+Number(x.amount).toLocaleString("en-IN")+' 🪙</b></div>').join("")}
+async function loadAccounts(){try{const a=await ensureAccount();const {data,error}=await supabase.from("cbp_accounts").select("user_id,login_id,role,display_name,parent_user_id").order("created_at",{ascending:true});if(error)throw error;const ids=(data||[]).map(x=>x.user_id);let wallets={};if(ids.length){const {data:w,error:we}=await supabase.from("cbp_wallets").select("user_id,demo_balance").in("user_id",ids);if(!we)(w||[]).forEach(x=>wallets[x.user_id]=x.demo_balance)}$("accountRows").innerHTML=(data||[]).map(x=>'<div class="rowline"><span><b>'+safe(x.login_id)+'</b> · '+safe(x.display_name)+'<br><span class="small">'+safe(x.role.toUpperCase())+(x.parent_user_id?' · Parent account':'')+'</span></span><b>'+Number(wallets[x.user_id]??0).toLocaleString("en-IN")+' 🪙</b></div>').join("")||"कोई account नहीं मिला।";$("newRole").innerHTML=a.role==="admin"?'<option value="master">Master</option>':'<option value="client">Client</option>';if(a.role==="client"){$("createAccountBtn").disabled=true;msg("createStatus","Client नया account नहीं बना सकता।")}else{$("createAccountBtn").disabled=false;msg("createStatus",a.role==="admin"?"आप Master बना सकते हैं।":"आप केवल अपने Client बना सकते हैं।")}}catch(e){msg("accountRows",e.message)}}
+$("createAccountBtn").onclick=async()=>{try{const a=await ensureAccount();const role=$("newRole").value;if((a.role==="admin"&&role!=="master")||(a.role==="master"&&role!=="client"))throw new Error("इस account को यह अनुमति नहीं है।");$("createAccountBtn").disabled=true;const {data,error}=await supabase.functions.invoke("cbp-account-manager",{body:{action:role==="master"?"create_master":"create_client",email:$("newEmail").value.trim().toLowerCase(),display_name:$("newName").value.trim()}});if(error)throw error;if(data?.error)throw new Error(data.error);msg("createStatus",data.message+" Login ID: "+data.account.login_id+" · प्रारंभिक balance 0 coins.");$("newName").value="";$("newEmail").value="";await loadAccounts()}catch(e){msg("createStatus","Account नहीं बना: "+e.message)}finally{$("createAccountBtn").disabled=false}};
+$("transferBtn").onclick=async()=>{try{const a=await ensureAccount();const recipient=$("recipientId").value.trim().toUpperCase();const amount=Number($("coinAmount").value);if(!recipient||!Number.isSafeInteger(amount)||amount<=0)throw new Error("सही Login ID और positive whole coin amount भरें।");const {data:to,error:findError}=await supabase.from("cbp_accounts").select("user_id,login_id,role,parent_user_id").eq("login_id",recipient).maybeSingle();if(findError||!to)throw new Error("Recipient account नहीं मिला या access नहीं है।");if(a.role==="admin"&&to.role!=="master")throw new Error("Main Admin केवल Master को coins दे सकता है।");if(a.role==="master"&&(to.role!=="client"||to.parent_user_id!==a.user_id))throw new Error("Master केवल अपने Client को coins दे सकता है।");if(a.role==="client")throw new Error("Client coins transfer नहीं कर सकता।");$("transferBtn").disabled=true;const {data,error}=await supabase.rpc("cbp_transfer_demo_coins",{p_recipient_user_id:to.user_id,p_amount:amount,p_memo:$("coinMemo").value.trim()||"Demo coin transfer"});if(error)throw error;msg("transferStatus","Transfer सफल। नया balance: "+Number(data.sender_balance??data.balance??0).toLocaleString("en-IN")+" coins.");$("coinAmount").value="";await loadWallet();await loadAccounts()}catch(e){msg("transferStatus","Transfer नहीं हुआ: "+e.message)}finally{$("transferBtn").disabled=false}};
+async function loadLive(sport){const target=$(sport==="cricket"?"cricketLive":"footballLive");target.textContent="Live provider से data माँगा जा रहा है…";try{const key=KEY;const r=await fetch(URL+"/functions/v1/sports-live?sport="+sport,{headers:{apikey:key,Authorization:"Bearer "+key}});const j=await r.json();if(!r.ok){target.textContent=j.message||"Live scores अभी configured नहीं हैं।";return}const rows=j.result?.data||[];if(!rows.length){target.textContent="Provider ने इस समय कोई live match नहीं लौटाया।";return}target.innerHTML=rows.slice(0,12).map(m=>{const name=sport==="cricket"?[(m.localteam?.name||m.localteam_name||"Team 1"),(m.visitorteam?.name||m.visitorteam_name||"Team 2")].join(" vs "):(m.name||(m.participants||[]).map(p=>p.name).join(" vs ")||"Match");const score=sport==="cricket"?(m.runs?.[0]?.score||m.scoreboards?.map(s=>s.total||s.score).filter(Boolean).join(" · ")||"Score unavailable"):((m.scores||[]).map(s=>s.score?.goals??s.goals??"").filter(v=>v!=="").join(" - ")||"Score unavailable");return '<div class="rowline"><span><b>'+safe(name)+'</b><br><span class="small">'+safe(m.state?.name||m.status||"Live")+'</span></span><b>'+safe(score)+'</b></div>'}).join("")}catch(e){target.textContent="Live score connection नहीं हुआ। "+e.message}}
+$("refreshCricket").onclick=()=>loadLive("cricket");$("refreshFootball").onclick=()=>loadLive("football");
+$("submitReg").onclick=async()=>{const name=$("regName").value.trim(),phone=$("regPhone").value.replace(/\D/g,"");if(!name||!/^\d{10}$/.test(phone)||!$("regCity").value.trim()){msg("regStatus","नाम, सही 10 digit mobile और city भरें।");return}const {error}=await supabase.from("cricket_pro_interest_requests").insert({player_team_name:name,mobile_last4:phone.slice(-4),registration_type:$("regType").value,city:$("regCity").value.trim(),details:$("regDetails").value.trim(),status:"Pending"});msg("regStatus",error?"Request नहीं भेजी गई: "+error.message:"Registration request Admin को भेज दी गई।");if(!error){$("regName").value="";$("regPhone").value="";$("regCity").value="";$("regDetails").value=""}};
+async function loadAdminRequests(){try{const a=await ensureAccount();if(a.role!=="admin"){$("adminRequests").textContent="केवल Main Admin requests देख सकता है।";return}const {data,error}=await supabase.from("cricket_pro_interest_requests").select("id,player_team_name,mobile_last4,registration_type,city,details,status,created_at").order("created_at",{ascending:false}).limit(50);if(error)throw error;$("adminRequests").innerHTML=(data||[]).map(x=>'<div class="rowline"><span><b>'+safe(x.player_team_name)+'</b><br><span class="small">'+safe(x.registration_type)+' · '+safe(x.city)+' · ****'+safe(x.mobile_last4)+'</span></span><b>'+safe(x.status)+'</b></div>').join("")||"अभी कोई request नहीं है।"}catch(e){$("adminRequests").textContent=e.message}}
+$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentAccount=null;loginEmail="";loginId="";$("welcome").textContent="स्वागत है";$("homeBalance").textContent="— 🪙";$("balance").textContent="Login required";$("sessionInfo").textContent="अभी login नहीं है।";show("home")};
+supabase.auth.getSession().then(async({data})=>{if(data.session){const {data:a}=await supabase.from("cbp_accounts").select("user_id,login_id,role,display_name,parent_user_id").eq("user_id",data.session.user.id).maybeSingle();if(a){currentAccount=a;$("welcome").textContent=a.display_name||a.login_id;$("sessionInfo").textContent=a.display_name+" · "+a.role.toUpperCase()+" · "+a.login_id;await loadWallet();await loadAccounts()}}});
 </script>
-
 </body></html>
