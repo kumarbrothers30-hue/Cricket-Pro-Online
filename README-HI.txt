@@ -11,7 +11,8 @@ Vercel config: vercel.json
 - Role-based account creation and Demo Coin transfer
 - Existing Demo Coin balance and transaction history
 - Sportmonks cricket / football live-score panels (server tokens required)
-- Registration request form
+- Registration request form with Admin Approve / Reject
+- Demo Refund Center: request history और Admin Approve / Reject / Mark Complete (केवल demo coin review; cash refund नहीं)
 - Daily Cricket Quiz, points and certificate eligibility
 - Weekly / Monthly / All-time quiz leaderboard
 
