@@ -1,0 +1,25 @@
+name: Build Vercel upload ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Create Vercel upload ZIP
+        run: zip -j Cricket-Batting-Pro-Vercel.zip index.html vercel.json README.md README-HI.txt
+      - name: Publish ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cricket-Batting-Pro-Vercel
+          path: Cricket-Batting-Pro-Vercel.zip
+          if-no-files-found: error
+          retention-days: 30
