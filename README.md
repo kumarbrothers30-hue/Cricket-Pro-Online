@@ -14,7 +14,8 @@ Green-themed, static web app for cricket/football live-score viewing, role-based
 - Existing balances are preserved. New accounts start at 0 demo coins.
 - All coin movements use the database RPC `cbp_transfer_demo_coins` and are recorded in `cbp_wallet_ledger`.
 - Live cricket/football panels call the `sports-live` Supabase Edge Function. Real scores require server-side Sportmonks tokens.
-- Registration requests are stored for Admin review.
+- Registration requests are stored for Admin approve/reject review.
+- Demo refund center stores demo-coin requests only; Main Admin can approve, reject, or mark a review complete. It never moves cash or promises cash refunds.
 
 ## Supabase configuration required for live operation
 
