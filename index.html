@@ -60,7 +60,71 @@ async function loadLedger(){const {data,error}=await supabase.from("cbp_wallet_l
 async function loadAccounts(){try{const a=await ensureAccount();const {data,error}=await supabase.from("cbp_accounts").select("user_id,login_id,role,display_name,parent_user_id").order("created_at",{ascending:true});if(error)throw error;const ids=(data||[]).map(x=>x.user_id);let wallets={};if(ids.length){const {data:w,error:we}=await supabase.from("cbp_wallets").select("user_id,demo_balance").in("user_id",ids);if(!we)(w||[]).forEach(x=>wallets[x.user_id]=x.demo_balance)}$("accountRows").innerHTML=(data||[]).map(x=>'<div class="rowline"><span><b>'+safe(x.login_id)+'</b> · '+safe(x.display_name)+'<br><span class="small">'+safe(x.role.toUpperCase())+(x.parent_user_id?' · Parent account':'')+'</span></span><b>'+Number(wallets[x.user_id]??0).toLocaleString("en-IN")+' 🪙</b></div>').join("")||"कोई account नहीं मिला।";$("newRole").innerHTML=a.role==="admin"?'<option value="master">Master</option>':'<option value="client">Client</option>';if(a.role==="client"){$("createAccountBtn").disabled=true;msg("createStatus","Client नया account नहीं बना सकता।")}else{$("createAccountBtn").disabled=false;msg("createStatus",a.role==="admin"?"आप Master बना सकते हैं।":"आप केवल अपने Client बना सकते हैं।")}}catch(e){msg("accountRows",e.message)}}
 $("createAccountBtn").onclick=async()=>{try{const a=await ensureAccount();const role=$("newRole").value;if((a.role==="admin"&&role!=="master")||(a.role==="master"&&role!=="client"))throw new Error("इस account को यह अनुमति नहीं है।");$("createAccountBtn").disabled=true;const {data,error}=await supabase.functions.invoke("cbp-account-manager",{body:{action:role==="master"?"create_master":"create_client",email:$("newEmail").value.trim().toLowerCase(),display_name:$("newName").value.trim()}});if(error)throw error;if(data?.error)throw new Error(data.error);msg("createStatus",data.message+" Login ID: "+data.account.login_id+" · प्रारंभिक balance 0 coins.");$("newName").value="";$("newEmail").value="";await loadAccounts()}catch(e){msg("createStatus","Account नहीं बना: "+e.message)}finally{$("createAccountBtn").disabled=false}};
 $("transferBtn").onclick=async()=>{try{const a=await ensureAccount();const recipient=$("recipientId").value.trim().toUpperCase();const amount=Number($("coinAmount").value);if(!recipient||!Number.isSafeInteger(amount)||amount<=0)throw new Error("सही Login ID और positive whole coin amount भरें।");const {data:to,error:findError}=await supabase.from("cbp_accounts").select("user_id,login_id,role,parent_user_id").eq("login_id",recipient).maybeSingle();if(findError||!to)throw new Error("Recipient account नहीं मिला या access नहीं है।");if(a.role==="admin"&&to.role!=="master")throw new Error("Main Admin केवल Master को coins दे सकता है।");if(a.role==="master"&&(to.role!=="client"||to.parent_user_id!==a.user_id))throw new Error("Master केवल अपने Client को coins दे सकता है।");if(a.role==="client")throw new Error("Client coins transfer नहीं कर सकता।");$("transferBtn").disabled=true;const {data,error}=await supabase.rpc("cbp_transfer_demo_coins",{p_recipient_user_id:to.user_id,p_amount:amount,p_memo:$("coinMemo").value.trim()||"Demo coin transfer"});if(error)throw error;msg("transferStatus","Transfer सफल। नया balance: "+Number(data.sender_balance??data.balance??0).toLocaleString("en-IN")+" coins.");$("coinAmount").value="";await loadWallet();await loadAccounts()}catch(e){msg("transferStatus","Transfer नहीं हुआ: "+e.message)}finally{$("transferBtn").disabled=false}};
-async function loadLive(sport){const target=$(sport==="cricket"?"cricketLive":"footballLive");target.textContent="Live provider से data माँगा जा रहा है…";try{const key=KEY;const r=await fetch(URL+"/functions/v1/sports-live?sport="+sport,{headers:{apikey:key,Authorization:"Bearer "+key}});const j=await r.json();if(!r.ok){target.textContent=j.message||"Live scores अभी configured नहीं हैं।";return}const rows=j.result?.data||[];if(!rows.length){target.textContent="Provider ने इस समय कोई live match नहीं लौटाया।";return}target.innerHTML=rows.slice(0,12).map(m=>{const name=sport==="cricket"?[(m.localteam?.name||m.localteam_name||"Team 1"),(m.visitorteam?.name||m.visitorteam_name||"Team 2")].join(" vs "):(m.name||(m.participants||[]).map(p=>p.name).join(" vs ")||"Match");const score=sport==="cricket"?(m.runs?.[0]?.score||m.scoreboards?.map(s=>s.total||s.score).filter(Boolean).join(" · ")||"Score unavailable"):((m.scores||[]).map(s=>s.score?.goals??s.goals??"").filter(v=>v!=="").join(" - ")||"Score unavailable");return '<div class="rowline"><span><b>'+safe(name)+'</b><br><span class="small">'+safe(m.state?.name||m.status||"Live")+'</span></span><b>'+safe(score)+'</b></div>'}).join("")}catch(e){target.textContent="Live score connection नहीं हुआ। "+e.message}}
+function cricketMatchCard(m){
+ const local=m.localteam?.name||m.localteam_name||"Team 1";
+ const visitor=m.visitorteam?.name||m.visitorteam_name||"Team 2";
+ const runs=Array.isArray(m.runs)?m.runs:[];
+ const boards=Array.isArray(m.scoreboards)?m.scoreboards:[];
+ const teamScore=(teamId,inning)=>{
+  let row=runs.find(x=>String(x.team_id)===String(teamId)&&Number(x.inning)===inning);
+  if(!row) row=boards.find(x=>String(x.team_id)===String(teamId)&&x.type==="total");
+  if(!row) return "";
+  const score=row.score??row.total;
+  const wickets=row.wickets??0;
+  const overs=row.overs;
+  if(score===undefined||score===null) return "";
+  return String(score)+(wickets!==null?"/"+wickets:"")+(overs!==undefined&&overs!==null?" ("+overs+" ov)":"");
+ };
+ const localId=m.localteam_id??m.localteam?.id;
+ const visitorId=m.visitorteam_id??m.visitorteam?.id;
+ const scoreA=teamScore(localId,1)||teamScore(localId,2);
+ const scoreB=teamScore(visitorId,1)||teamScore(visitorId,2);
+ const scoreHtml='<div class="rowline"><span>'+safe(local)+'</span><b>'+safe(scoreA||"Score pending")+'</b></div><div class="rowline"><span>'+safe(visitor)+'</span><b>'+safe(scoreB||"Score pending")+'</b></div>';
+ const start=m.starting_at?new Date(m.starting_at):null;
+ const dateLabel=start&&!Number.isNaN(start.getTime())?start.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"समय उपलब्ध नहीं";
+ const league=m.league?.name||m.league_name||"Cricket";
+ const round=m.round? " · "+m.round:"";
+ const note=m.note||m.result_info||"";
+ return '<div class="card" style="padding:14px;margin:10px 0"><div class="rowline"><span class="tag">'+safe(league)+'</span><span class="small">'+safe(dateLabel)+'</span></div><h3 style="margin:10px 0 4px">'+safe(local)+' vs '+safe(visitor)+'</h3><div class="small">'+safe(m.type||"Cricket")+safe(round)+'</div>'+scoreHtml+'<div class="small" style="margin-top:8px">'+safe(note||m.status||"Fixture details")+'</div></div>';
+}
+function renderCricketFeed(j,target){
+ const rows=Array.isArray(j.result?.data)?j.result.data:[];
+ if(!rows.length){target.textContent="अभी Sportmonks ने कोई live या scheduled cricket match नहीं लौटाया। Refresh करके फिर देखें।";return}
+ const now=Date.now();
+ const groups={live:[],upcoming:[],recent:[]};
+ rows.forEach(m=>{
+  let type=m._cbp_feed_type;
+  if(!["live","upcoming","recent"].includes(type)){
+   const start=m.starting_at?new Date(m.starting_at).getTime():0;
+   type=(m.live&& !/finished|complete|result/i.test(m.status||""))?"live":(start>now?"upcoming":"recent");
+  }
+  groups[type].push(m);
+ });
+ const section=(key,title,empty)=>'<h3 style="margin:18px 0 6px">'+title+' <span class="small">('+groups[key].length+')</span></h3>'+(groups[key].length?groups[key].slice(0,12).map(cricketMatchCard).join(""):'<p class="small">'+empty+'</p>');
+ const liveCount=Number(j.result?.live_count??groups.live.length);
+ target.innerHTML='<div class="notice">'+(liveCount?liveCount+" live match(es) मिल गए।":"इस समय कोई live match नहीं है।")+' · '+Number(j.result?.fixture_count??0)+' fixtures की जानकारी मिली।</div>'+
+  section("live","🔴 LIVE","अभी कोई live match नहीं।")+
+  section("upcoming","📅 UPCOMING","अभी upcoming match सूची उपलब्ध नहीं।")+
+  section("recent","🏁 RECENT / FINISHED","अभी हाल के मैच उपलब्ध नहीं।")+
+  (j.result?.fixtures_error?'<p class="small">Upcoming/recent fixtures की जानकारी: '+safe(j.result.fixtures_error)+'</p>':"");
+}
+async function loadLive(sport){
+ const target=$(sport==="cricket"?"cricketLive":"footballLive");
+ target.textContent="Live provider से data माँगा जा रहा है…";
+ try{
+  const r=await fetch(URL+"/functions/v1/sports-live?sport="+sport,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  const j=await r.json();
+  if(!r.ok){target.textContent=j.message||j.error||"Live scores अभी उपलब्ध नहीं हैं।";return}
+  if(sport==="cricket"){renderCricketFeed(j,target);return}
+  const rows=j.result?.data||[];
+  if(!rows.length){target.textContent="Provider ने इस समय कोई football match नहीं लौटाया।";return}
+  target.innerHTML=rows.slice(0,12).map(m=>{
+   const name=m.name||(m.participants||[]).map(p=>p.name).join(" vs ")||"Match";
+   const score=(m.scores||[]).map(s=>s.score?.goals??s.goals??"").filter(v=>v!=="").join(" - ")||"Score unavailable";
+   return '<div class="rowline"><span><b>'+safe(name)+'</b><br><span class="small">'+safe(m.state?.name||m.status||"Live")+'</span></span><b>'+safe(score)+'</b></div>';
+  }).join("");
+ }catch(e){target.textContent="Live score connection नहीं हुआ। "+e.message}
+}
 $("refreshCricket").onclick=()=>loadLive("cricket");$("refreshFootball").onclick=()=>loadLive("football");
 $("submitReg").onclick=async()=>{const name=$("regName").value.trim(),phone=$("regPhone").value.replace(/\D/g,"");if(!name||!/^\d{10}$/.test(phone)||!$("regCity").value.trim()){msg("regStatus","नाम, सही 10 digit mobile और city भरें।");return}const {error}=await supabase.from("cricket_pro_interest_requests").insert({player_team_name:name,mobile_last4:phone.slice(-4),registration_type:$("regType").value,city:$("regCity").value.trim(),details:$("regDetails").value.trim(),status:"Pending"});msg("regStatus",error?"Request नहीं भेजी गई: "+error.message:"Registration request Admin को भेज दी गई।");if(!error){$("regName").value="";$("regPhone").value="";$("regCity").value="";$("regDetails").value=""}};
 async function loadAdminRequests(){try{const a=await ensureAccount();if(a.role!=="admin"){$("adminRequests").textContent="केवल Main Admin requests देख सकता है।";return}const {data,error}=await supabase.from("cricket_pro_interest_requests").select("id,player_team_name,mobile_last4,registration_type,city,details,status,created_at").order("created_at",{ascending:false}).limit(50);if(error)throw error;$("adminRequests").innerHTML=(data||[]).map(x=>'<div class="rowline"><span><b>'+safe(x.player_team_name)+'</b><br><span class="small">'+safe(x.registration_type)+' · '+safe(x.city)+' · ****'+safe(x.mobile_last4)+'</span></span><span><b>'+safe(x.status)+'</b><br>'+(x.status==="Pending"?'<button class="ghost" data-review="Approved" data-id="'+safe(x.id)+'">Approve</button><button class="ghost" data-review="Rejected" data-id="'+safe(x.id)+'">Reject</button>':'')+'</span></div>').join("")||"अभी कोई request नहीं है।";document.querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{try{const {error}=await supabase.from("cricket_pro_interest_requests").update({status:b.dataset.review}).eq("id",b.dataset.id);if(error)throw error;await loadAdminRequests()}catch(e){msg("adminRequests","Status update नहीं हुआ: "+e.message)}})}catch(e){$("adminRequests").textContent=e.message}}$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentAccount=null;loginEmail="";loginId="";$("welcome").textContent="स्वागत है";$("homeBalance").textContent="— 🪙";$("balance").textContent="Login required";$("sessionInfo").textContent="अभी login नहीं है।";show("home")};
